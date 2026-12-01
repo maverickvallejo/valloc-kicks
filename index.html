@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="color-scheme" content="light">
+<title>VALLOC KICKS | Store & Admin</title>
+<style>
+:root{--bg:#f4f4f4;--ink:#171717;--black:#101010;--gold:#ffbd16;--gold-dark:#d99a00;--muted:#777;--line:#e7e7e7;--white:#fff;--red:#d93a35;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.top{background:#080808;color:#eee;padding:8px 4%;display:flex;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}.top b{color:var(--gold)}
+header{background:var(--black);color:white;padding:15px 4%;display:grid;grid-template-columns:255px 1fr auto;gap:20px;align-items:center}.brand{display:flex;gap:10px;align-items:center}.mark{width:49px;height:49px;background:var(--gold);color:#111;display:grid;place-items:center;font-weight:1000;font-size:25px;clip-path:polygon(0 0,100% 0,85% 100%,12% 100%);font-style:italic}.brandname{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:-1px}.brandname span{color:var(--gold)}.tag{font-size:9px;letter-spacing:3px;color:#bbb;margin-top:4px}.search{height:43px;background:#fff;border-radius:30px;display:flex;overflow:hidden}.search input{border:0;outline:0;padding:0 17px;flex:1;min-width:0}.search button{border:0;background:var(--gold);width:55px;font-size:19px}.head-actions{display:flex;gap:12px;align-items:center;position:relative}.head-actions button{background:none;border:0;color:#fff;font-size:13px;cursor:pointer}.head-actions b{font-size:19px;display:block}.account-wrap{position:relative}.account-btn{display:flex;align-items:center;gap:7px}.account-icon{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:19px}.account-menu{display:none;position:absolute;right:0;top:44px;width:245px;background:#fff;color:#222;padding:15px;border-radius:10px;box-shadow:0 10px 30px #0004;z-index:50}.account-menu.open{display:block}.account-menu strong{display:block;margin-bottom:4px}.account-menu small{color:#777;display:block;overflow-wrap:anywhere;margin-bottom:10px}.account-menu button{width:100%;color:#222;background:#f5f5f5;border:0;border-radius:6px;padding:10px;text-align:left;margin-top:6px}.account-menu button:hover{background:#f4e5bd}.profile-form{display:none;margin-top:10px;border-top:1px solid #eee;padding-top:10px}.profile-form.open{display:block}.profile-form label{display:block;font-size:12px;font-weight:bold;margin:8px 0}.profile-form input,.profile-form textarea{display:block;width:100%;padding:9px;border:1px solid #ddd;border-radius:6px;margin-top:4px;font:inherit}.nav{background:#1b1b1b;color:#fff;padding:0 4%;display:flex;gap:5px;overflow:auto;white-space:nowrap}.nav button{background:none;border:0;color:#eee;padding:14px 16px;font-size:13px}.nav button:hover,.nav button.active{color:var(--gold);border-bottom:3px solid var(--gold)}
+.wrap{max-width:1450px;margin:18px auto;padding:0 20px}.hero{min-height:260px;border-radius:14px;background:linear-gradient(105deg,#080808,#242424);color:#fff;display:flex;align-items:center;padding:35px 6%;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-70px;top:-120px;width:190px;height:500px;background:var(--gold);transform:rotate(35deg);opacity:.85}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:12px;color:var(--gold);font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.9;font-style:italic;margin:15px 0;text-shadow:2px 3px #000}.hero h1 span{color:var(--gold)}.hero p{letter-spacing:3px;color:#ddd;font-size:12px}.hero .shoe{position:absolute;right:9%;font-size:clamp(100px,18vw,210px);transform:rotate(-18deg);filter:drop-shadow(0 12px 12px #000);z-index:1}.btn{background:var(--gold);border:0;color:#111;font-weight:900;padding:11px 16px;border-radius:7px}.btn:hover{background:#ffd45b}.btn.dark{background:#191919;color:#fff}.btn.red{background:#ffe8e6;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 22px}.perk{background:#fff;border-radius:9px;padding:13px;text-align:center;font-size:12px;font-weight:bold}.perk strong{display:block;font-size:21px;margin-bottom:5px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.sectionhead h2{font-size:22px;margin:0}.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.cat{border:1px solid var(--line);background:#fff;border-radius:9px;padding:14px 5px;text-align:center;font-weight:bold;font-size:12px}.cat span{display:block;font-size:27px;margin-bottom:7px}.tools{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.tools input,.tools select,.field input,.field select,.field textarea{padding:10px 11px;border:1px solid #ddd;border-radius:7px;background:#fff;min-width:0}.tools input{flex:1;min-width:150px}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.product{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}.product-img{height:155px;background:#f2f2f2;display:grid;place-items:center;position:relative}.product-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.product-img .fallback{font-size:70px}.discount{position:absolute;top:9px;left:9px;background:var(--gold);padding:5px 7px;border-radius:5px;font-size:11px;font-weight:bold}.pinfo{padding:11px}.pinfo h3{font-size:14px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px}.price{color:#df5800;font-weight:900;margin:8px 0}.old{text-decoration:line-through;color:#999;font-size:11px;margin-left:5px}.stars{color:#e9a600}.pbuttons{display:flex;gap:6px;margin-top:9px}.card-cart{display:grid;grid-template-columns:88px 1fr;gap:6px;margin-top:7px}.card-cart select{min-width:0;width:100%;padding:8px 5px;border:1px solid #ddd;border-radius:7px;background:#fff;font-size:11px}.card-cart .btn{padding:8px 5px;font-size:11px}.card-cart .btn:disabled{opacity:.55;cursor:not-allowed}.pbuttons .btn{flex:1;font-size:11px;padding:9px 5px}.heart{border:1px solid #ddd;background:white;border-radius:7px;width:37px;font-size:18px}.promo{background:#111;color:#fff;border-radius:12px;margin:24px 0;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.promo b{color:var(--gold);font-size:22px}
+footer{background:#101010;color:#eee;padding:27px 5%;margin-top:30px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}.footgrid h3{color:var(--gold)}.footgrid p,.footgrid a{font-size:13px;color:#bbb}.copyright{text-align:center;border-top:1px solid #333;margin-top:18px;padding-top:14px;color:#999;font-size:11px}
+.admin{display:none}.admin.active{display:block}.store.auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#111 0%,#292929 58%,#b88927 100%)}.auth-card{width:min(100%,430px);background:#fff;border-radius:16px;padding:26px;box-shadow:0 18px 55px #0005}.auth-brand{margin-bottom:24px}.auth-card h1{font-size:28px;margin:8px 0}.auth-card .field{display:block;font-weight:700}.auth-card input{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;margin:7px 0 12px}.auth-switch{text-align:center;margin:18px 0 8px}.auth-switch button{border:0;background:none;color:#a87916;font-weight:800;text-decoration:underline}.auth-warning{font-size:11px;line-height:1.5;border-top:1px solid #eee;padding-top:12px}.hidden{display:none}.adminbar{background:#111;color:#fff;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.adminbar h1{font-size:22px;margin:0}.adminbar span{color:var(--gold)}.adminlayout{max-width:1450px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:220px 1fr;gap:16px}.adminnav{background:#151515;color:#fff;border-radius:11px;padding:12px;height:max-content}.adminnav h3{color:var(--gold);padding:0 10px}.adminnav button{width:100%;text-align:left;padding:12px 10px;border:0;background:none;color:#eee;border-radius:6px}.adminnav button.active,.adminnav button:hover{background:#343434;color:var(--gold)}.admincontent{min-width:0}.adminpanel{display:none}.adminpanel.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border-radius:10px;padding:17px;border:1px solid var(--line)}.stat .label{font-size:12px;color:#777}.stat strong{font-size:25px;display:block;margin-top:8px}.stat .hint{font-size:11px;color:var(--green);margin-top:5px}.panelbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px;min-width:0}.panelbox h3{margin:0 0 14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #eee}th{background:#fafafa;color:#666;font-size:11px;text-transform:uppercase}.status{padding:4px 7px;border-radius:20px;background:#fff2cf;font-size:11px}.status.done{background:#e4f6eb;color:#187442}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:bold}.field input,.field select,.field textarea{width:100%;font-weight:normal}.field.full{grid-column:1/-1}.formactions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.preview{width:75px;height:65px;object-fit:contain;background:#f3f3f3;border-radius:6px}.chart{height:190px;display:flex;align-items:end;gap:10px;padding:12px 5px 0;border-bottom:1px solid #ddd}.barcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;font-size:10px;color:#777}.bar{width:min(38px,70%);background:linear-gradient(#ffd65c,#e4a400);border-radius:5px 5px 0 0;min-height:4px}.buyer-order{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#fff}.buyer-order-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.buyer-order-items{font-size:13px;line-height:1.7;color:#555;margin:10px 0}.buyer-order-total{font-weight:900;color:#d45b00}.buyer-order .status{display:inline-block;text-transform:none;font-weight:bold}.buyer-order .status.done{background:#e4f6eb;color:#187442}.buyer-order .status.cancel{background:#ffe8e6;color:#b42318}.notice{font-size:12px;color:#777;line-height:1.5;background:#fff8df;border:1px solid #f1df9b;padding:11px;border-radius:8px;margin:12px 0}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20}.overlay.show{display:block}.drawer{position:fixed;right:-420px;top:0;width:min(400px,94vw);height:100%;overflow:auto;background:white;z-index:21;padding:20px;transition:.25s}.drawer.open{right:0}.drawerhead{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:10px}.close{border:0;background:none;font-size:25px}.cartrow{display:grid;grid-template-columns:58px 1fr auto;gap:9px;padding:12px 0;border-bottom:1px solid #eee;font-size:12px}.cartrow img{width:58px;height:55px;object-fit:contain;background:#f5f5f5}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{background:#fff;border-radius:12px;padding:20px;width:min(500px,100%);max-height:92vh;overflow:auto}.modalbox img{width:100%;height:200px;object-fit:contain;background:#f5f5f5}.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:12px 18px;border-radius:25px;z-index:50;font-size:13px}.toast.show{display:block}
+@media(min-width:1200px){.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product-img{height:205px}.pinfo{padding:15px}.pinfo h3{font-size:16px}.pbuttons .btn,.card-cart .btn{font-size:12px}}\n @media(max-width:900px){header{grid-template-columns:1fr auto}.search{grid-column:1/-1;grid-row:2}.products{grid-template-columns:repeat(3,1fr)}.adminlayout{grid-template-columns:1fr}.adminnav{display:flex;overflow:auto}.adminnav h3{display:none}.adminnav button{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.top{justify-content:center;font-size:10px}.brandname{font-size:21px}.mark{width:42px;height:42px}.head-actions{gap:6px}.head-actions button{font-size:10px}.nav{padding:0 2%}.nav button{padding:12px;font-size:12px}.wrap{padding:0 10px;margin:10px auto}.hero{min-height:220px;padding:25px}.hero h1{font-size:47px}.hero .shoe{right:0;opacity:.35;font-size:100px}.perks{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(3,1fr);gap:6px}.cat{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.product-img{height:120px}.pinfo{padding:8px}.card-cart{grid-template-columns:72px 1fr}.pinfo h3{font-size:12px}.price{font-size:14px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.adminlayout{padding:0 10px}.adminbar{padding:14px}.adminbar h1{font-size:18px}}
+
+/* ===== VALLOC KICKS RESPONSIVE UI LAYER ===== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden}
+img{max-width:100%}
+button,input,select,textarea{max-width:100%}
+.wrap,.adminlayout{width:100%}
+header,.nav,.top,.adminbar,footer{min-width:0}
+header{grid-template-columns:minmax(190px,255px) minmax(180px,1fr) auto}
+.brand,.head-actions,.search,.tools,.sectionhead,.promo,.buyer-order-head{min-width:0}
+.search{width:100%}
+.head-actions{flex-wrap:nowrap}
+.nav{scrollbar-width:thin}
+.nav button{flex:0 0 auto}
+.products{align-items:stretch}
+.product{min-width:0;display:flex;flex-direction:column}
+.product-img{flex:0 0 auto}
+.pinfo{display:flex;flex-direction:column;flex:1;min-width:0}
+.pinfo h3,.muted,.price{overflow-wrap:anywhere}
+.pbuttons{margin-top:auto}
+.card-cart{width:100%}
+.card-cart select,.card-cart button{min-height:40px}
+.cats .cat{min-width:0;overflow-wrap:anywhere}
+.modal{overflow-y:auto;align-items:center}
+.modalbox{width:min(560px,100%);max-height:calc(100dvh - 30px);overscroll-behavior:contain}
+.drawer{width:min(420px,100vw);padding:clamp(14px,3vw,22px);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.overlay{z-index:20}
+.drawer{z-index:21}
+.modal{z-index:30}
+.toast{width:max-content;max-width:calc(100vw - 28px);text-align:center}
+.tablewrap{max-width:100%;overscroll-behavior-x:contain}
+table{white-space:normal}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{min-width:0}
+.field input,.field select,.field textarea{min-width:0}
+.auth-gate{min-height:100vh;min-height:100dvh}
+.auth-card{max-height:calc(100dvh - 30px);overflow:auto}
+#orderHistory{scroll-margin-top:16px}
+#catalog{scroll-margin-top:12px}
+@media (min-width:1500px){
+  .wrap,.adminlayout{max-width:1500px}
+  .products{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .product-img{height:220px}
+}
+@media (max-width:1100px){
+  header{grid-template-columns:minmax(170px,1fr) auto;gap:12px}
+  header .search{grid-column:1/-1;grid-row:2}
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .adminlayout{grid-template-columns:190px minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .top{padding:8px 12px;text-align:center}
+  header{padding:12px 14px;grid-template-columns:minmax(0,1fr) auto}
+  .brandname{font-size:clamp(18px,4vw,23px)}
+  .tag{letter-spacing:2px}
+  .head-actions{gap:8px}
+  .head-actions button{font-size:11px}
+  .account-btn{gap:4px}
+  .nav{padding:0 8px}
+  .nav button{padding:13px 12px}
+  .wrap{padding:0 12px}
+  .hero{min-height:210px;padding:25px 22px}
+  .hero h1{font-size:clamp(40px,8vw,58px)}
+  .hero p{max-width:75%;line-height:1.6}
+  .perks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-img{height:clamp(115px,28vw,175px)}
+  .pbuttons .btn{font-size:11px}
+  .promo{align-items:flex-start;flex-direction:column}
+  .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footgrid>div:first-child{grid-column:1/-1}
+  .adminlayout{display:block;padding:0 12px}
+  .adminnav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;position:static}
+  .adminnav button{flex:0 0 auto;width:auto}
+  .admincontent{margin-top:12px}
+  .adminbar{padding:14px}
+  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .top{font-size:10px;gap:4px}
+  header{gap:8px;padding:10px}
+  .mark{width:36px;height:36px;font-size:19px}
+  .brand{gap:7px}
+  .brandname{font-size:17px;letter-spacing:-.5px}
+  .tag{font-size:8px;letter-spacing:1.5px}
+  .head-actions{gap:5px}
+  .head-actions button{font-size:9px;padding:2px}
+  .account-icon{width:29px;height:29px;font-size:15px}
+  .search{height:40px}
+  .nav button{font-size:11px;padding:11px 9px}
+  .wrap{padding:0 8px;margin:9px auto}
+  .hero{min-height:190px;padding:20px 16px}
+  .hero h1{font-size:42px}
+  .hero .shoe{font-size:90px;right:-5px}
+  .hero p{font-size:10px;letter-spacing:1.5px}
+  .perks{gap:6px}
+  .perk{padding:10px 5px;font-size:10px}
+  .perk strong{font-size:18px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .cat{padding:10px 4px;font-size:10px}
+  .cat span{font-size:22px}
+  .sectionhead{gap:8px;align-items:flex-start}
+  .sectionhead h2{font-size:18px}
+  .tools{gap:6px}
+  .tools input,.tools select{width:100%;flex:1 1 100%;font-size:13px}
+  .products{gap:7px}
+  .product-img{height:112px}
+  .pinfo{padding:7px}
+  .pinfo h3{font-size:11px;line-height:1.35}
+  .pinfo .muted{font-size:10px}
+  .price{font-size:13px;margin:6px 0}
+  .old{font-size:9px}
+  .pbuttons{gap:4px}
+  .pbuttons .btn{font-size:10px;padding:8px 3px}
+  .heart{width:33px;font-size:16px}
+  .card-cart{grid-template-columns:65px minmax(0,1fr);gap:4px}
+  .card-cart select,.card-cart .btn{font-size:10px;padding:7px 3px;min-height:36px}
+  .adminbar{gap:8px}
+  .adminbar h1{font-size:16px}
+  .adminlayout{padding:0 8px}
+  .adminnav{padding:7px}
+  .adminnav button{font-size:11px;padding:10px 8px}
+  .stats{gap:6px}
+  .stat{padding:10px}
+  .stat strong{font-size:18px}
+  .stat .label{font-size:10px}
+  .panelbox{padding:11px}
+  .formgrid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .formactions .btn{flex:1 1 100%}
+  .footgrid{gap:12px}
+  footer{padding:22px 14px}
+  .drawer{padding:14px}
+  .cartrow{grid-template-columns:48px minmax(0,1fr) auto;gap:7px}
+  .cartrow img{width:48px;height:48px}
+  .modal{padding:8px}
+  .modalbox{padding:15px;max-height:calc(100dvh - 16px)}
+  .auth-card{padding:20px}
+  .buyer-order{padding:10px}
+}
+@media (max-width:350px){
+  .products{grid-template-columns:1fr}
+  .product-img{height:190px}
+  .head-actions button{font-size:8px}
+  .hero h1{font-size:36px}
+}
+@media (hover:none){
+  .btn:hover,.nav button:hover,.cat:hover{filter:none}
+  button{touch-action:manipulation}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+
+/* ===== RESPONSIVE POLISH: image alignment, consistent cards, and device layouts ===== */
+:root{
+  --content-width: min(100% - 40px, 1500px);
+  --card-radius: 14px;
+}
+html{scroll-padding-top:14px}
+body{min-width:320px}
+.wrap,.adminlayout{width:100%;max-width:1540px}
+.hero{
+  min-height:clamp(250px,28vw,390px);
+  padding:clamp(28px,5vw,68px);
+  border:1px solid #292929;
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(255,189,22,.16),transparent 34%),
+    linear-gradient(112deg,#080808 0%,#181818 58%,#292929 100%);
+}
+.hero:after{
+  right:3%;top:-35%;width:clamp(100px,15vw,210px);height:170%;
+  transform:rotate(29deg);opacity:.72;
+}
+.hero-copy{max-width:650px}
+.hero h1{font-size:clamp(44px,6.5vw,88px);letter-spacing:-2px}
+.hero p{max-width:440px;line-height:1.8}
+.hero .shoe{
+  right:clamp(28px,9%,130px);
+  font-size:clamp(120px,19vw,260px);
+  transform:translateY(3%) rotate(-17deg);
+  filter:drop-shadow(0 20px 18px #0009);
+}
+.btn{min-height:42px;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #0002}
+.product{
+  border-radius:var(--card-radius);
+  min-width:0;
+  box-shadow:0 2px 10px #11100008;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.product:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1112}
+.product-img{
+  width:100%;
+  height:auto;
+  aspect-ratio:1.32 / 1;
+  min-height:150px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:linear-gradient(145deg,#f8f8f8,#ededed);
+}
+.product-img img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center center;
+  margin:auto;
+  mix-blend-mode:multiply;
+}
+.product-img .fallback{display:grid;place-items:center;width:100%;height:100%}
+.pinfo{gap:2px}
+.pinfo h3{line-height:1.35;min-height:2.7em}
+.pbuttons,.card-cart{align-items:stretch}
+.heart{flex:0 0 40px;min-height:40px}
+.card-cart select,.card-cart .btn{min-height:42px}
+.perk,.cat{border:1px solid #ececec}
+.perk{box-shadow:0 2px 8px #00000008}
+.cat{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.cat:hover{border-color:var(--gold-dark);transform:translateY(-2px);box-shadow:0 5px 14px #0000000d}
+.tools input,.tools select,.field input,.field select,.field textarea{min-height:42px}
+.sectionhead{gap:12px;flex-wrap:wrap}
+.promo{padding:clamp(18px,3vw,30px);border:1px solid #292929}
+.adminnav{min-width:0}
+.admincontent,.panelbox,.tablewrap{min-width:0}
+.modalbox img{display:block;max-width:100%;margin:0 auto;object-position:center}
+@media (min-width:1200px){
+  .products{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.4vw,22px)}
+  .product-img{aspect-ratio:1.3 / 1;min-height:190px}
+}
+@media (min-width:1600px){
+  .wrap,.adminlayout{max-width:1600px}
+  .products{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .product-img{min-height:210px}
+}
+@media (min-width:761px) and (max-width:1199px){
+  header{grid-template-columns:minmax(190px,255px) minmax(0,1fr) auto}
+  .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .product-img{min-height:170px}
+  .adminlayout{grid-template-columns:190px minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 12px}
+  .hero{min-height:220px;padding:clamp(20px,5vw,34px)}
+  .hero:after{right:-45px;opacity:.42}
+  .hero .shoe{right:4%;font-size:clamp(88px,19vw,145px);opacity:.55}
+  .hero-copy{max-width:78%}
+  .hero h1{font-size:clamp(40px,8vw,60px)}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-img{aspect-ratio:1.2 / 1;min-height:118px;padding:8px}
+  .pinfo h3{min-height:2.7em}
+  .adminlayout{display:block}
+  .adminnav{max-width:100%}
+}
+@media (max-width:480px){
+  .hero{min-height:195px}
+  .hero-copy{max-width:88%}
+  .hero .shoe{right:-10px;opacity:.28}
+  .hero p{max-width:90%;font-size:10px}
+  .product-img{aspect-ratio:1.12 / 1;min-height:105px;padding:6px}
+  .pbuttons .btn{min-height:36px}
+  .card-cart select,.card-cart .btn{min-height:36px}
+  .sectionhead h2{font-size:18px}
+}
+@media (max-width:360px){
+  .products{grid-template-columns:1fr}
+  .product-img{aspect-ratio:1.5 / 1;min-height:180px}
+}
+@media (hover:none){
+  .product:hover,.cat:hover,.btn:hover{transform:none;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .product,.cat,.btn{transition:none}
+}
+
+</style>
+</head>
+<body>
+<section id="authGate" class="auth-gate" style="display:none">
+  <div class="auth-card">
+    <div class="brand auth-brand"><div class="mark">VK</div><div><div class="brandname">VALLOC <span>KICKS</span></div><div class="tag">STEP UP. STAND OUT.</div></div></div>
+    <h1 id="authTitle">Welcome Back</h1>
+    <p class="muted" id="authSubtitle">Log in to shop and view your orders.</p>
+    <form id="customerLoginForm">
+      <label class="field">Email address<input id="loginEmail" type="email" autocomplete="username" required></label><br>
+      <label class="field">Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><br>
+      <button class="btn" style="width:100%">LOG IN</button>
+    </form>
+    <form id="customerSignupForm" style="display:none">
+      <label class="field">Full name<input id="signupName" autocomplete="name" required></label><br>
+      <label class="field">Email address<input id="signupEmail" type="email" autocomplete="email" required></label><br>
+      <label class="field">Create password<input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required></label><br>
+      <button class="btn" style="width:100%">CREATE ACCOUNT</button>
+    </form>
+    <p class="auth-switch" id="authSwitch">New to VALLOC KICKS? <button type="button" onclick="switchAuthMode('signup')">Sign up</button></p>
+    <p class="muted auth-warning">Demo account system: accounts are saved only in this browser on this device. This is not secure server-based authentication.</p>
+  </div>
+</section>
+
+<div class="store" id="storeView">
+<div class="top">🚚 <b>FREE SHIPPING</b> on orders ₱1,500+ <span>Secure shopping • Customer support</span></div>
+<header><a class="brand" href="#"><div class="mark">VK</div><div><div class="brandname">VALLOC <span>KICKS</span></div><div class="tag">STEP UP. STAND OUT.</div></div></a><form class="search" id="searchForm"><input id="search" placeholder="Search shoes, brands, styles..."><button>⌕</button></form><div class="head-actions"><button id="wishBtn"><b>♡</b>Wishlist</button><button id="cartBtn"><b>🛒 <span id="cartCount">0</span></b>Cart</button><div class="account-wrap"><button class="account-btn" id="accountButton" onclick="handleAccountClick()" aria-label="Log in"><span class="account-icon">👤</span><span id="accountButtonLabel">Log in</span></button><div class="account-menu" id="accountMenu"><strong id="accountNameLabel">Guest account</strong><small id="accountEmailLabel">Log in at checkout to create an account</small><button onclick="editAccountProfile()">✏️ Edit name & address</button><button onclick="showOrderHistory();closeAccountMenu()">📦 My Orders</button><button onclick="customerLogout();closeAccountMenu()">↪ Log out</button><form class="profile-form" id="profileForm"><label>Full name<input id="profileName" required></label><label>Delivery address<textarea id="profileAddress" rows="3" placeholder="House number, street, barangay, city"></textarea></label><button type="submit">Save profile</button></form></div></div></div></header>
+<nav class="nav"><button class="active" onclick="clearCategory()">Home</button><button onclick="document.getElementById('catalog').scrollIntoView()">Shop All</button><button onclick="sortTopRated()">Top Rated</button><button onclick="document.getElementById('catalog').scrollIntoView()">New Arrivals</button><button onclick="document.getElementById('catalog').scrollIntoView()">Deals</button><button onclick="showOrderHistory()">📦 My Orders</button><button onclick="showAdmin()">Admin Dashboard ⚙</button></nav>
+<div class="wrap">
+<section class="hero"><div class="hero-copy"><div class="eyebrow">THE NEXT STEP STARTS HERE</div><h1>VALLOC<br><span>KICKS</span></h1><p>FIND YOUR STYLE. OWN YOUR GAME.</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView()">SHOP THE COLLECTION →</button></div><div class="shoe">👟</div></section>
+<div class="perks"><div class="perk"><strong>🚚</strong>Free Shipping<br><small>On ₱1,500+ orders</small></div><div class="perk"><strong>✓</strong>Secure Shopping<br><small>Shop with confidence</small></div><div class="perk"><strong>↻</strong>Easy Returns<br><small>7-day return window</small></div><div class="perk"><strong>🎧</strong>Customer Support<br><small>We're here to help</small></div></div>
+<div class="sectionhead"><h2>Shop by Category</h2></div><div class="cats" id="categories"></div>
+<section id="catalog"><div class="sectionhead"><h2>⭐ Featured Kicks</h2><span class="muted" id="resultCount"></span></div><div class="tools"><input id="catalogSearch" placeholder="Search the collection..."><select id="brandFilter"><option value="">All brands</option><option>Nike</option><option>Adidas</option><option>Jordan</option><option>New Balance</option><option>Puma</option><option>Converse</option><option>Vans</option><option>ASICS</option><option>Reebok</option><option>Skechers</option><option>Under Armour</option><option>Red Tape</option><option>Icons Footwear</option><option>Velocity 21</option><option>Two Little Feet</option><option>Valloc Select</option></select><select id="sortFilter"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></div><div class="products" id="products"></div></section>
+<section id="orderHistory" class="panelbox" style="margin-top:24px">
+<div class="sectionhead"><h2>📦 My Orders</h2><span class="muted">Your purchase history</span></div>
+<p class="muted">Orders placed while signed in to your account will appear here.</p>
+<div id="buyerOrderResults"><p class="muted">Sign in to view your orders.</p></div>
+</section>
+<div class="promo"><div><b>🔥 FRESH KICKS. FRESH DEALS.</b><p>Find your next favorite pair at VALLOC KICKS.</p></div><button class="btn" onclick="clearCategory()">EXPLORE ALL →</button></div>
+</div><footer><div class="footgrid"><div><div class="brand"><div class="mark">VK</div><div><div class="brandname">VALLOC <span>KICKS</span></div><div class="tag">STEP UP. STAND OUT.</div></div></div><p>Your destination for everyday essentials and standout sneaker style.</p></div><div><h3>Explore</h3><p>Shop all • Categories • Deals</p></div><div><h3>Customer Care</h3><p>Shipping • Returns • Help</p></div></div><div class="copyright">© 2026 VALLOC KICKS • Demo storefront</div></footer>
+</div>
+
+<div class="admin" id="adminView">
+<div class="adminbar"><div><h1>VALLOC KICKS <span>ADMIN</span></h1><small>Store management dashboard</small></div><div><button class="btn dark" onclick="showStore()">🔒 Logout</button></div></div>
+<div class="adminlayout"><aside class="adminnav"><h3>MANAGEMENT</h3><button class="active" data-panel="overview">▦ Overview</button><button data-panel="inventory">👟 Products & Inventory</button><button data-panel="orders">▤ Orders</button><button data-panel="addproduct">＋ Add Product</button><button data-panel="settings">⚙ Store Notes</button></aside>
+<main class="admincontent">
+<section class="adminpanel active" id="panel-overview"><div class="sectionhead"><h2>Dashboard Overview</h2><span class="muted">Live totals from this browser</span></div><div class="stats"><div class="stat"><div class="label">TOTAL REVENUE</div><strong id="statRevenue">₱0</strong><div class="hint">From saved demo orders</div></div><div class="stat"><div class="label">TOTAL ORDERS</div><strong id="statOrders">0</strong><div class="hint">Orders placed in this browser</div></div><div class="stat"><div class="label">PRODUCTS</div><strong id="statProducts">0</strong><div class="hint">Current catalog size</div></div><div class="stat"><div class="label">LOW STOCK</div><strong id="statLow">0</strong><div class="hint">Products with 5 or fewer units</div></div></div><div class="panelbox"><h3>Sales Snapshot</h3><div class="chart" id="salesChart"></div><div class="muted">Illustrative weekly bars based on your saved demo orders; this is not an accounting report.</div></div><div class="panelbox"><h3>Recent Orders</h3><div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div></section>
+<section class="adminpanel" id="panel-inventory"><div class="sectionhead"><h2>Products & Inventory</h2><button class="btn" onclick="switchPanel('addproduct')">＋ Add Product</button></div><div class="tools"><input id="adminSearch" placeholder="Search products..."></div><div class="panelbox tablewrap"><table><thead><tr><th>Product</th><th>Brand</th><th>Price</th><th>Stock</th><th>Category</th><th>Actions</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></section>
+<section class="adminpanel" id="panel-orders"><div class="sectionhead"><h2>Customer Orders</h2></div><div class="notice">Orders placed through the demo checkout appear here. This dashboard does not send orders to a real fulfilment service.</div><div class="panelbox tablewrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div></section>
+<section class="adminpanel" id="panel-addproduct"><div class="sectionhead"><h2 id="productFormTitle">Add a Product</h2></div><div class="panelbox"><form id="productForm"><input type="hidden" id="editId"><div class="formgrid"><label class="field">Product name<input id="pName" required placeholder="e.g. Court Vision Low"></label><label class="field">Brand<input id="pBrand" required placeholder="e.g. Nike"></label><label class="field">Price (₱)<input id="pPrice" type="number" min="1" required></label><label class="field">Original price (₱)<input id="pOld" type="number" min="0"></label><label class="field">Stock quantity<input id="pStock" type="number" min="0" required value="10"></label><label class="field">Category<select id="pCategory"><option>Men's Sneakers</option><option>Women's Sneakers</option><option>Running Shoes</option><option>Basketball Shoes</option><option>Training & Gym Shoes</option><option>Casual Shoes</option><option>Formal Shoes</option><option>Skate Shoes</option><option>Sandals and Slides</option><option>Kids' Shoes</option><option>Luxury & Designer</option></select></label><label class="field full">Product image URL (optional)<input id="pImage" type="url" placeholder="https://..."></label><label class="field full">Or upload a product photo<input id="pUpload" type="file" accept="image/*"></label><label class="field full">Description<textarea id="pDescription" rows="3" placeholder="Product details, materials, fit..."></textarea></label></div><div class="formactions"><button class="btn" type="submit">SAVE PRODUCT</button><button class="btn dark" type="button" onclick="resetProductForm()">CLEAR FORM</button></div><p class="muted">Uploaded product images are saved in this browser. Very large photos may use a lot of device storage.</p></form></div></section>
+<section class="adminpanel" id="panel-settings"><div class="sectionhead"><h2>Store Notes & Important Setup</h2></div><div class="panelbox"><h3>Seller Dashboard Access</h3><p>Seller password is required to open the admin dashboard. Use the Logout button to lock it again.</p><div class="notice"><b>Security limitation:</b> This is a password gate inside a standalone HTML file, not secure server authentication. A technically skilled visitor could inspect the file and discover or bypass it. Use a hosted backend with real seller accounts before handling real customer or business data.</div><h3>About this version</h3><p>This is a browser-based demo store. Product edits, inventory changes, wishlist, cart, and demo orders are saved in this browser using local storage. Customer accounts and My Orders are demo-only and saved in this browser. They do not sync across phones or devices; use server-based authentication and a shared database for a real public store.</p><div class="notice"><b>Before accepting real customers:</b> connect a secure backend/database, user authentication, payment gateway (GCash/Maya provider integration), shipping provider, privacy policy, and order notifications. Never collect or store card numbers in this HTML file.</div><h3>Backup your catalog</h3><button class="btn" onclick="exportData()">EXPORT STORE DATA (JSON)</button> <button class="btn red" onclick="resetDemo()">RESET DEMO DATA</button></div></section>
+</main></div>
+</div>
+
+<div class="overlay" id="overlay"></div><aside class="drawer" id="cartDrawer"><div class="drawerhead"><h2>Your Cart</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin:18px 0"><span>Total</span><span id="cartTotal">₱0</span></div><button class="btn" style="width:100%" onclick="openCheckout()">CHECKOUT</button></aside>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" style="float:right" onclick="closeModal()">×</button><div id="modalContent"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const seed=[
+{id:1,name:"Air Force 1",brand:"Nike",category:"Casual Shoes",price:5595,old:6995,stock:12,rating:4.8,reviews:"New",img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco%2Cu_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/923d318e-87ee-46c2-bedb-813a420b1440/NIKE%2BAIR%2BFORCE%2B1%2BLO%2B%2707.png",description:"Classic low-top leather basketball-inspired sneaker."},
+{id:2,name:"Dunk Low Retro",brand:"Nike",category:"Men's Sneakers",price:5195,old:6350,stock:8,rating:4.8,reviews:"New",img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco/9ce2cbad-9509-4c80-ade5-89228743a459/NIKE%2BDUNK%2BLOW%2BRETRO.png",description:"Retro low-top basketball silhouette with leather overlays."},
+{id:3,name:"Air Jordan 1 Mid",brand:"Jordan",category:"Basketball Shoes",price:6795,old:7995,stock:4,rating:4.9,reviews:"New",img:"https://www.nike.ae/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dw66fe6cc8/nk/60f/9/0/1/7/4/60f90174_ecd8_44b2_89cf_0d4b9ee77119.png",description:"Mid-top Air Jordan design with classic court-inspired details."},
+{id:4,name:"New Balance 530",brand:"New Balance",category:"Running Shoes",price:4995,old:5995,stock:7,rating:4.7,reviews:"New",img:"https://alamoshoes.com/cdn/shop/files/mr530sg_2.jpg?v=1766174985&width=1445",description:"Retro running-inspired mesh sneaker with ABZORB cushioning."},
+{id:5,name:"Samba OG",brand:"Adidas",category:"Casual Shoes",price:4295,old:4995,stock:10,rating:4.8,reviews:"New",img:"https://res.cloudinary.com/dtc2q8arn/image/upload/v1744892607/Batch%208/JH8797/JH8797_1_FOOTWEAR_Photography_Side_Lateral_Center_View_grey_mctxuo.jpg",description:"Classic football-inspired leather sneaker with gum outsole."},
+{id:6,name:"Suede Classic",brand:"Puma",category:"Casual Shoes",price:3995,old:4750,stock:5,rating:4.7,reviews:"New",img:"https://images.puma.com/image/upload/f_auto%2Cq_auto%2Cw_2000%2Cb_rgb%3AFAFAFA/global/399781/03/fnd/MEX/fmt/png",description:"Low-top suede sneaker with the signature PUMA Formstrip."},
+{id:7,name:"Chuck Taylor All Star",brand:"Converse",category:"Casual Shoes",price:2995,old:3495,stock:15,rating:4.8,reviews:"New",img:"https://www.converse.my/media/catalog/product/0/8/0885-CONM7650COPT013-1.jpg",description:"Classic canvas high-top with the All Star ankle patch."},
+{id:8,name:"Old Skool",brand:"Vans",category:"Skate Shoes",price:3595,old:4295,stock:9,rating:4.7,reviews:"New",img:"https://feature.com/cdn/shop/products/Vans-Old-Skool---Black-White-VN000D3HY28---01-21-2022---01.jpg?v=1642805150",description:"Classic Vans skate shoe with the signature side stripe."},
+{id:9,name:"Air Max 90",brand:"Nike",category:"Running Shoes",price:6495,old:7295,stock:10,rating:4.8,reviews:"New",img:"https://static.nike.com/a/images/t_PDP_936_v1/f_auto%2Cq_auto%3Aeco/m55is6buar3k4isirw0k/AIR%2BMAX%2B90.png",description:"Iconic running-inspired sneaker with visible Max Air cushioning."},
+{id:10,name:"Air Zoom Pegasus 41",brand:"Nike",category:"Running Shoes",price:6995,old:7995,stock:8,rating:4.7,reviews:"New",img:"https://www.superkicks.in/cdn/shop/files/4_95_6333ed3d-3206-4d88-b114-82f51faf07f2.jpg?v=1753771391",description:"Daily running shoe with Air Zoom cushioning."},
+{id:11,name:"Ultraboost 5",brand:"Adidas",category:"Running Shoes",price:8995,old:9995,stock:6,rating:4.8,reviews:"New",img:"https://cdn.blazimg.com/1800/product/a/d/adidas_jh9633_1_footwear_photography_side_lateral_center_view_white.webp",description:"Running shoe with Light BOOST cushioning."},
+{id:12,name:"Gazelle Indoor",brand:"Adidas",category:"Casual Shoes",price:4995,old:5795,stock:9,rating:4.8,reviews:"New",img:"https://www.superkicks.in/cdn/shop/files/8_3_943f6f5d-b203-4390-bd67-3feb59d0031c.png?v=1754991190",description:"Suede terrace-style sneaker with translucent gum outsole."},
+{id:13,name:"Air Jordan 1 Low",brand:"Jordan",category:"Basketball Shoes",price:5995,old:6995,stock:7,rating:4.8,reviews:"New",img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco%2Cc_scale%2Cw_300%2Cu_126ab356-44d8-4a06-89b4-fcdcc8df0245%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/ab3ec819-7808-4cd8-ba1c-b1e9386c8540/AIR%2BJORDAN%2B1%2BLOW.png",description:"Low-top Air Jordan sneaker with classic leather construction."},
+{id:14,name:"Air Jordan 4 Retro",brand:"Jordan",category:"Basketball Shoes",price:10995,old:12495,stock:3,rating:4.9,reviews:"New",img:"https://www.nike.ae/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dw41ba189d/nk/b2f/2/9/6/2/4/b2f29624_a44f_4749_99ff_0ab71915ef5d.png?sh=2000&sm=fit&sw=2000",description:"Retro basketball shoe with mesh panels and visible Air cushioning."},
+{id:15,name:"574 Core",brand:"New Balance",category:"Casual Shoes",price:4595,old:5295,stock:10,rating:4.7,reviews:"New",img:"https://images.moresneakers.com/new-balance-574-core-grey-ml574evg-16511841722031.jpg",description:"Heritage-inspired everyday sneaker with ENCAP cushioning."},
+{id:16,name:"9060",brand:"New Balance",category:"Casual Shoes",price:8495,old:9495,stock:5,rating:4.8,reviews:"New",img:"https://kanadadankapina.com/cdn/shop/files/IMG-7126.webp?v=1708125443",description:"Chunky lifestyle sneaker with ABZORB and SBS cushioning."},
+{id:17,name:"RS-X Efekt",brand:"Puma",category:"Casual Shoes",price:5495,old:6295,stock:8,rating:4.6,reviews:"New",img:"https://asset.snipes.com/images/f_auto%2Cb_gen_fill%2Cc_auto_pad%2Cg_auto%2Cw_640%2Ch_853%2Cq_85/02153771_2/puma-rs-x-efekt-white-18692-2",description:"Bold, layered RS-X lifestyle sneaker."},
+{id:18,name:"Caven 2.0",brand:"Puma",category:"Men's Sneakers",price:3295,old:3995,stock:12,rating:4.6,reviews:"New",img:"https://images.puma.com/image/upload/f_auto%2Cq_auto%2Cb_rgb%3Afafafa%2Cw_2000%2Ch_2000/global/392290/02/sv01/fnd/IDN/fmt/png/Caven-2.0-Sneakers-Unisex",description:"Court-inspired casual sneaker with a retro profile."},
+{id:19,name:"Run Star Hike",brand:"Converse",category:"Casual Shoes",price:4595,old:5295,stock:6,rating:4.7,reviews:"New",img:"https://maxi.gumlet.io/media/catalog/product/c/o/converse-166799c-run-star-hike-hi-tutte-sneaker-uomo-041014801-whbl_1.jpg",description:"High-top canvas sneaker with a distinctive platform outsole."},
+{id:20,name:"One Star",brand:"Converse",category:"Skate Shoes",price:3795,old:4495,stock:9,rating:4.6,reviews:"New",img:"https://www.converse.com/dw/image/v2/BCZC_PRD/on/demandware.static/-/Sites-cnv-master-catalog/default/dwcf9514d4/images/a_107/A14711C_A_107X1.jpg?strip=false&sw=964",description:"Low-profile suede sneaker with the signature star logo."},
+{id:21,name:"Sk8-Hi",brand:"Vans",category:"Skate Shoes",price:3995,old:4695,stock:7,rating:4.7,reviews:"New",img:"https://image.makewebcdn.com/makeweb/m_1920x0/EnWusCjgL/Product_Vans/VANS_Sk8_Hi_Black_White_%5BVN000D5IB8C__01.jpg",description:"High-top skate shoe with padded collar and side stripe."},
+{id:22,name:"Authentic",brand:"Vans",category:"Skate Shoes",price:2995,old:3595,stock:11,rating:4.6,reviews:"New",img:"https://assets.vans.com/images/t_img/c_fill%2Cg_center%2Cf_auto%2Ch_718%2Ce_unsharp_mask%3A100%2Cw_574/dpr_2.0/v1742252425/VN0A4BHNBA2-HERO/Authentic-Wide-Shoe-VANS-Black-White-HERO.png",description:"Original low-top canvas Vans silhouette."},
+{id:23,name:"Gel-Kayano 14",brand:"ASICS",category:"Running Shoes",price:7995,old:8995,stock:5,rating:4.8,reviews:"New",img:"https://cop-room.com/cdn/shop/files/Asics-Gel-Kayano-14-Silver-Cream-2.jpg?v=1714119178",description:"Retro running shoe with GEL cushioning."},
+{id:24,name:"Gel-1130",brand:"ASICS",category:"Running Shoes",price:5995,old:6795,stock:8,rating:4.7,reviews:"New",img:"https://img.apim.abc-mart.biz/img/6768/6768310001/676831000101.jpg?sr.dw=713",description:"Heritage running-inspired sneaker with GEL cushioning."},
+{id:25,name:"Classic Leather",brand:"Reebok",category:"Casual Shoes",price:3995,old:4695,stock:9,rating:4.6,reviews:"New",img:"https://www.overkillshop.com/cdn/shop/files/gy0953_4.jpg?v=1716036993&width=2000",description:"Minimal low-top leather sneaker with a retro profile."},
+{id:26,name:"Club C 85",brand:"Reebok",category:"Casual Shoes",price:4295,old:4995,stock:7,rating:4.7,reviews:"New",img:"https://reebok.ca/cdn/shop/files/JPG-100007797_SLC_eCom.jpg?v=1774013883",description:"Classic court-inspired leather sneaker."},
+{id:27,name:"Uno Stand on Air",brand:"Skechers",category:"Casual Shoes",price:3995,old:4695,stock:10,rating:4.6,reviews:"New",img:"https://image.skechers.com/img/productimages/xlarge/73690_W.jpg",description:"Casual lace-up sneaker with visible air-cushioned midsole."},
+{id:28,name:"Go Run Consistent",brand:"Skechers",category:"Running Shoes",price:3495,old:4195,stock:8,rating:4.5,reviews:"New",img:"https://i.ebayimg.com/images/g/3xsAAOSwaRVnl-u8/s-l1200.jpg",description:"Lightweight running shoe with breathable mesh upper."},
+{id:29,name:"Curry 11",brand:"Under Armour",category:"Basketball Shoes",price:6995,old:7995,stock:5,rating:4.7,reviews:"New",img:"https://cooljsmiami.com/cdn/shop/files/UNDERARMOUR_93a66f27-392b-43d2-9f68-bea79f8aca18.jpg?v=1755874054&width=1946",description:"Stephen Curry signature basketball shoe."},
+{id:30,name:"Charged Assert 10",brand:"Under Armour",category:"Running Shoes",price:3995,old:4695,stock:9,rating:4.6,reviews:"New",img:"https://underarmourcol.vtexassets.com/arquivos/ids/547835/3026175_004_N11_1.png?v=638277517924930000",description:"Running shoe with Charged Cushioning."},
+{id:31,name:"Beige High-Top Sneakers",brand:"Red Tape",category:"Women's Sneakers",price:3495,old:3995,stock:10,rating:4.7,reviews:"New",img:"https://redtape.com/cdn/shop/files/RLL0086A_1.jpg?v=1757419264",description:"Beige and white Red Tape high-top lifestyle sneaker."},
+{id:32,name:"Nano Gym Training Shoes",brand:"Reebok",category:"Training & Gym Shoes",price:5295,old:5995,stock:8,rating:4.8,reviews:"New",img:"https://cdn.shopify.com/s/files/1/0862/7834/0912/files/100074187_SLC_eCom-tif.png?v=1734093824&width=500",description:"Reebok Nano training shoe for gym workouts."},
+{id:33,name:"Classic Black Oxford Shoes",brand:"Icons Footwear",category:"Formal Shoes",price:4295,old:4995,stock:6,rating:4.7,reviews:"New",img:"https://iconsfootwear.com/cdn/shop/files/1_26eaefc0-a0ff-4e90-a9cc-f309056e16ed.png?v=1760876636&width=1080",description:"Classic black lace-up Oxford formal shoes."},
+{id:34,name:"Dual-Strap Comfort Slides",brand:"Velocity 21",category:"Sandals and Slides",price:1595,old:1895,stock:14,rating:4.6,reviews:"New",img:"https://www.velocity21.com.au/cdn/shop/collections/thongs-slides-961529.jpg?v=1758080719",description:"Open-toe dual-strap comfort slides."},
+{id:35,name:"Mini Velcro Sneakers",brand:"Two Little Feet",category:"Kids' Shoes",price:1895,old:2195,stock:12,rating:4.7,reviews:"New",img:"https://twolittlefeet.sg/cdn/shop/articles/bb_oulu_flexible_soft_soles2_7e9645a8-1648-42fd-a6ab-edc61dc94e36_1200x1200.jpg?v=1765777835",description:"Children's sneakers with easy hook-and-loop fastening."},
+{id:36,name:"Croc-Embossed Horsebit Loafers",brand:"Valloc Select",category:"Luxury & Designer",price:7995,old:8995,stock:4,rating:4.8,reviews:"New",img:"https://images.squarespace-cdn.com/content/v1/686c2d19f7df08618d1a8306/f58c3060-9f08-42d2-868c-ac1435b374b0/WhatsApp%2BImage%2B2025-07-10%2Bat%2B6.26.19%2BPM%2B%281%29.jpeg",description:"Brown croc-embossed horsebit loafers; verify supplier and authenticity before sale."}
+];
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const CATALOG_VERSION="valloc-36-responsive-preserve-state-2026-12";
+const replaceCatalog=localStorage.getItem("vk_catalog_version")!==CATALOG_VERSION;
+if(replaceCatalog){
+  // Upgrade catalog metadata without clearing a shopper's saved products, cart, or wishlist.
+  localStorage.setItem("vk_catalog_version",CATALOG_VERSION);
+  if(!localStorage.getItem("vk_products")){
+    localStorage.setItem("vk_products",JSON.stringify(seed));
+  }
+}
+let products=(()=>{const saved=read("vk_products",null);if(!saved)return seed;const merged=new Map(seed.map(p=>[p.id,p]));saved.forEach(p=>merged.set(p.id,p));return [...merged.values()]})(),orders=read("vk_orders",[]),cart=read("vk_cart",[]),wishlist=read("vk_wishlist",[]),category="",wishOnly=false,uploadData="";
+
+// Refresh the two verified model photos in existing browsers without clearing cart or wishlist.
+const verifiedShoePhotos = {
+  8: "https://feature.com/cdn/shop/products/Vans-Old-Skool---Black-White-VN000D3HY28---01-21-2022---01.jpg?v=1642805150",
+  20: "https://www.converse.com/dw/image/v2/BCZC_PRD/on/demandware.static/-/Sites-cnv-master-catalog/default/dwcf9514d4/images/a_107/A14711C_A_107X1.jpg?strip=false&sw=964"
+};
+let shoePhotosUpdated = false;
+products.forEach(product => {
+  if (verifiedShoePhotos[product.id] && product.img !== verifiedShoePhotos[product.id]) {
+    product.img = verifiedShoePhotos[product.id];
+    shoePhotosUpdated = true;
+  }
+});
+if (shoePhotosUpdated) {
+  try { localStorage.setItem("vk_products", JSON.stringify(products)); }
+  catch (e) { console.warn("Could not save updated shoe photos:", e); }
+}
+
+const $=id=>document.getElementById(id),money=n=>"₱"+Number(n||0).toLocaleString("en-PH");
+function safeSet(key,value){try{localStorage.setItem(key,value);return true}catch(e){console.warn("Storage unavailable:",e);toast("Browser storage is blocked. Cart may not be saved after closing this page.");return false}}
+function save(){safeSet("vk_products",JSON.stringify(products));safeSet("vk_orders",JSON.stringify(orders));safeSet("vk_cart",JSON.stringify(cart));safeSet("vk_wishlist",JSON.stringify(wishlist))}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2000)}
+const catList=["Men's Sneakers","Women's Sneakers","Running Shoes","Basketball Shoes","Training & Gym Shoes","Casual Shoes","Formal Shoes","Skate Shoes","Sandals and Slides","Kids' Shoes","Luxury & Designer"];
+function renderCats(){$("categories").innerHTML=catList.map((c,i)=>`<button class="cat" onclick="filterCat('${c.replaceAll("'","\\'")}')"><span>${["👟","👟","🏃","🏀","🏋️","✨","👞","🛹","🩴","🧒","💎"][i]}</span>${c}</button>`).join("")}
+function renderProducts(){let q=$("catalogSearch").value.toLowerCase(),b=$("brandFilter").value,s=$("sortFilter").value;let list=products.filter(p=>(!q||(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q))&&(!b||p.brand===b)&&(!category||p.category===category)&&(!wishOnly||wishlist.includes(p.id)));if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);if(s==="rating")list.sort((a,b)=>b.rating-a.rating);$("resultCount").textContent=list.length+" PRODUCTS";$("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img"><span class="discount">${p.stock<=5?"LOW STOCK":"VALLOC PICK"}</span>${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove();if(!this.parentElement.querySelector('.fallback'))this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;fallback&quot;>👟</span>')">`:'<span class="fallback">👟</span>'}</div><div class="pinfo"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.brand)} · ${esc(p.category)}</div><div class="price">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span>`:""}</div><div class="muted"><span class="stars">★★★★★</span> ${p.rating||"New"} · ${p.stock} in stock</div><div class="pbuttons"><button class="btn" onclick="showProduct(${p.id})">VIEW</button><button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button></div><div class="card-cart"><select id="cardSize-${p.id}" aria-label="Choose EU shoe size for ${esc(p.name)}"><option value="">EU size</option>${[36,37,38,39,40,41,42,43,44,45,46].map(n=>`<option value="${n}">${n}</option>`).join("")}</select><button class="btn" ${p.stock<1?'disabled':''} onclick="addCartFromCard(${p.id})">${p.stock<1?'OUT OF STOCK':'ADD TO CART'}</button></div></div></article>`).join(""):'<div class="panelbox">No products match your search.</div>'}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function filterCat(c){category=c;wishOnly=false;renderProducts();$("catalog").scrollIntoView()}function clearCategory(){category="";wishOnly=false;$("catalogSearch").value="";renderProducts()}function sortTopRated(){$("sortFilter").value="rating";renderProducts();$("catalog").scrollIntoView()}
+function toggleWish(id){wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);save();renderProducts();toast("Wishlist updated")}
+function showProduct(id){let p=products.find(x=>x.id===id);$("modalContent").innerHTML=`${p.img?`<img src="${p.img}" alt="">`:'<div style="font-size:100px;text-align:center">👟</div>'}<h2>${esc(p.name)}</h2><p class="muted">${esc(p.brand)} · ${esc(p.category)}</p><div class="price">${money(p.price)}</div><p>${esc(p.description||"Quality footwear style.")}</p><p>Available stock: ${p.stock}</p><label class="field">Choose EU size<select id="shoeSize"><option value="">Choose size</option>${[36,37,38,39,40,41,42,43,44,45,46].map(n=>`<option>${n}</option>`).join("")}</select></label><br><button class="btn" style="width:100%" onclick="addCart(${p.id})">ADD TO CART</button>`;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function addCartFromCard(id){const size=$("cardSize-"+id)?.value;if(!size){toast("Please choose an EU shoe size first");return}addCart(id,size)}
+function addCart(id,sizeOverride){let size=String(sizeOverride||$("shoeSize")?.value||"");if(!size){toast("Please select a shoe size");return}let p=products.find(x=>x.id===id);if(!p){toast("Product not found");return}if(Number(p.stock)<1){toast("This product is out of stock");return}let found=cart.find(x=>Number(x.id)===Number(id)&&String(x.size)===String(size));let currentQty=found?Number(found.qty)||0:0;if(currentQty>=Number(p.stock)){toast("You have added all available stock");return}if(found)found.qty=currentQty+1;else cart.push({id:Number(id),size:String(size),qty:1});save();updateCart();if($("modal").classList.contains("show"))closeModal();toast("Added to cart")}
+function updateCart(){$("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);$("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);if(!p)return"";return `<div class="cartrow"><img src="${p.img||""}"><div><b>${esc(p.name)}</b><br>EU ${x.size} · ${money(p.price)}<br><button onclick="qty(${p.id},'${x.size}',-1)">−</button> ${x.qty} <button onclick="qty(${p.id},'${x.size}',1)">+</button></div><b>${money(p.price*x.qty)}</b></div>`}).join(""):"<p>Your cart is empty.</p>";$("cartTotal").textContent=money(cart.reduce((a,x)=>a+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0))}
+function qty(id,size,d){let x=cart.find(y=>Number(y.id)===Number(id)&&String(y.size)===String(size));if(!x)return;if(d>0){let p=products.find(y=>Number(y.id)===Number(id));if(!p||Number(x.qty)>=Number(p.stock)){toast("No more stock available");return}}x.qty=Number(x.qty)+Number(d);cart=cart.filter(y=>y.qty>0);save();updateCart()}
+function openCart(){$("overlay").classList.add("show");$("cartDrawer").classList.add("open")}function closeCart(){$("overlay").classList.remove("show");$("cartDrawer").classList.remove("open")}
+function openCheckout(){if(!cart.length){toast("Your cart is empty");return}if(!currentCustomer){closeCart();showAuthGate("checkout");return}closeCart();$("modalContent").innerHTML=`<h2>Checkout</h2><p class="muted">Demo order form. No payment will be collected.</p><form id="checkoutForm"><label class="field">Full name<input id="cName" required value="${esc((readCustomerAccounts().find(a=>a.email===currentCustomer.email)?.name)||currentCustomer?.name||"")}"></label><br><label class="field">Mobile number<input id="cPhone" required type="tel"></label><br><label class="field">Delivery address<textarea id="cAddress" required rows="3">${esc(readCustomerAccounts().find(a=>a.email===currentCustomer.email)?.address||"")}</textarea></label><br><label class="field">Payment method<select id="cPay"><option>Cash on Delivery (demo)</option><option>GCash (demo only)</option><option>Maya (demo only)</option></select></label><p><b>Order total: ${$("cartTotal").textContent}</b></p><button class="btn" style="width:100%">PLACE DEMO ORDER</button></form>`;$("modal").classList.add("show");$("checkoutForm").onsubmit=e=>{e.preventDefault();let total=cart.reduce((a,x)=>a+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0);let accounts=readCustomerAccounts();let profile=accounts.find(a=>a.email===currentCustomer.email);if(profile){profile.name=$("cName").value.trim();profile.address=$("cAddress").value.trim();saveCustomerAccounts(accounts);currentCustomer.name=profile.name;updateAccountMenu()}let order={id:"VK-"+Date.now().toString().slice(-7),name:$("cName").value,customerEmail:currentCustomer.email,phone:$("cPhone").value,address:$("cAddress").value,payment:$("cPay").value,total,items:cart.map(x=>({...x,name:products.find(p=>p.id===x.id)?.name})),date:new Date().toLocaleString(),timestamp:Date.now(),status:"Pending"};orders.unshift(order);cart.forEach(x=>{let p=products.find(p=>p.id===x.id);if(p)p.stock=Math.max(0,p.stock-x.qty)});cart=[];save();updateCart();closeModal();toast("Demo order placed!");renderProducts();renderAdmin();renderBuyerOrders();$("orderHistory").scrollIntoView({behavior:"smooth"})}}
+function showOrderHistory(){
+  if(!currentCustomer){showAuthGate("orders");return}
+  renderBuyerOrders();
+  $("orderHistory").scrollIntoView({behavior:"smooth"});
+}
+function renderBuyerOrders(){
+  const target=$("buyerOrderResults");
+  if(!currentCustomer){target.innerHTML='<p class="muted">Please log in to view your orders.</p>';return}
+  const matches=orders.filter(o=>String(o.customerEmail||"").toLowerCase()===currentCustomer.email.toLowerCase());
+  if(!matches.length){target.innerHTML='<div class="notice">You have no orders yet. Your purchases will appear here after checkout.</div>';return}
+  target.innerHTML=`<p><b>${matches.length} order(s) in your account.</b></p>`+matches.map(o=>{
+    const items=(o.items||[]).map(i=>`${esc(i.name||"Product")} · EU ${esc(i.size||"—")} · Qty ${Number(i.qty)||0}`).join("<br>");
+    const statusClass=o.status==="Completed"?"done":o.status==="Cancelled"?"cancel":"";
+    const canCancel=["Pending","Processing"].includes(o.status||"Pending");
+    return `<article class="buyer-order"><div class="buyer-order-head"><b>${esc(o.id)}</b><span class="status ${statusClass}">${esc(o.status||"Pending")}</span></div><div class="muted">${esc(o.date||"Date unavailable")}</div><div class="buyer-order-items">${items}</div><div class="buyer-order-head"><span class="muted">Payment: ${esc(o.payment||"Not specified")}</span><span class="buyer-order-total">${money(o.total)}</span></div>${canCancel?`<div style="text-align:right;margin-top:10px"><button class="btn red small" onclick="cancelCustomerOrder('${o.id}')">Cancel Order</button></div>`:""}</article>`
+  }).join("");
+}
+function cancelCustomerOrder(orderId){
+  if(!currentCustomer){showAuthGate("orders");return}
+  const order=orders.find(o=>o.id===orderId && String(o.customerEmail||"").toLowerCase()===currentCustomer.email.toLowerCase());
+  if(!order){toast("Order not found.");return}
+  if(!["Pending","Processing"].includes(order.status||"Pending")){toast("This order can no longer be cancelled.");return}
+  if(!confirm("Cancel order "+order.id+"? This action cannot be undone."))return;
+  order.status="Cancelled";
+  // Return the reserved quantities to stock once.
+  if(!order.stockRestocked){
+    (order.items||[]).forEach(item=>{
+      const product=products.find(p=>p.id===item.id);
+      if(product)product.stock=(Number(product.stock)||0)+(Number(item.qty)||0);
+    });
+    order.stockRestocked=true;
+  }
+  save();
+  renderBuyerOrders();
+  renderProducts();
+  renderAdmin();
+  toast("Your order has been cancelled.");
+}
+const CUSTOMER_ACCOUNTS_KEY = "valloc_customer_accounts_v1";
+const CUSTOMER_SESSION_KEY = "valloc_customer_session_v1";
+let currentCustomer = null;
+let pendingCustomerAction = null;
+function readCustomerAccounts(){try{return JSON.parse(localStorage.getItem(CUSTOMER_ACCOUNTS_KEY)||"[]")}catch(e){return []}}
+function saveCustomerAccounts(list){localStorage.setItem(CUSTOMER_ACCOUNTS_KEY,JSON.stringify(list))}
+function showAuthGate(action="checkout"){
+  pendingCustomerAction=action;
+  $("authGate").style.display="flex";
+  $("storeView").classList.remove("hidden");
+  $("adminView").classList.remove("active");
+  $("authTitle").textContent=action==="checkout"?"Log in or Sign up to Checkout":"Log in or Sign up";
+  $("authSubtitle").textContent=action==="checkout"?"Please sign in or create an account to continue placing your order.":"Please sign in or create an account to view your order history.";
+  switchAuthMode("login");
+}
+function enterStore(customer){
+  currentCustomer=customer;
+  localStorage.setItem(CUSTOMER_SESSION_KEY,JSON.stringify({email:customer.email}));
+  $("authGate").style.display="none";
+  $("storeView").classList.remove("hidden");
+  renderBuyerOrders();
+  updateAccountMenu();
+  const nextAction=pendingCustomerAction;
+  pendingCustomerAction=null;
+  if(nextAction==="checkout") openCheckout();
+  else if(nextAction==="orders") showOrderHistory();
+}
+function switchAuthMode(mode){
+  const signup=mode==="signup";
+  $("customerLoginForm").style.display=signup?"none":"block";
+  $("customerSignupForm").style.display=signup?"block":"none";
+  $("authTitle").textContent=signup?"Create Your Account":(pendingCustomerAction==="checkout"?"Log in to Checkout":"Welcome Back");
+  $("authSubtitle").textContent=signup?"Create an account to continue and track your orders.":(pendingCustomerAction==="checkout"?"Please log in to continue placing your order.":"Log in to view your orders.");
+  $("authSwitch").innerHTML=signup?'Already have an account? <button type="button" onclick="switchAuthMode(\'login\')">Log in</button>':'New to VALLOC KICKS? <button type="button" onclick="switchAuthMode(\'signup\')">Sign up</button>';
+}
+$("customerLoginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const email=$("loginEmail").value.trim().toLowerCase(), password=$("loginPassword").value;
+  const account=readCustomerAccounts().find(a=>a.email===email&&a.password===password);
+  if(!account){alert("Email or password is incorrect. Please try again or sign up.");return}
+  enterStore({name:account.name,email:account.email});
+});
+$("customerSignupForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("signupName").value.trim(), email=$("signupEmail").value.trim().toLowerCase(), password=$("signupPassword").value;
+  const accounts=readCustomerAccounts();
+  if(accounts.some(a=>a.email===email)){alert("An account with this email already exists. Please log in.");return}
+  const account={name,email,password};
+  accounts.push(account);saveCustomerAccounts(accounts);
+  $("customerSignupForm").reset();
+  enterStore({name,email});
+});
+function handleAccountClick(){
+  if(!currentCustomer){
+    closeAccountMenu();
+    showAuthGate("account");
+    return;
+  }
+  toggleAccountMenu();
+}
+function toggleAccountMenu(){
+  if(!currentCustomer){showAuthGate("account");return}
+  $("accountMenu").classList.toggle("open");
+  updateAccountMenu();
+}
+function closeAccountMenu(){$("accountMenu").classList.remove("open");$("profileForm").classList.remove("open")}
+function updateAccountMenu(){
+  const signedIn=!!currentCustomer;
+  $("accountButtonLabel").textContent=signedIn?"Account":"Log in";
+  $("accountButton").setAttribute("aria-label",signedIn?"Account menu":"Log in");
+  $("accountNameLabel").textContent=currentCustomer?.name||"Guest account";
+  $("accountEmailLabel").textContent=currentCustomer?.email||"Log in to access your account";
+  $("accountMenu").querySelectorAll("button").forEach(button=>{button.style.display=signedIn?"":"none"});
+}
+function editAccountProfile(){
+  if(!currentCustomer){showAuthGate("profile");closeAccountMenu();return}
+  const account=readCustomerAccounts().find(a=>a.email===currentCustomer.email);
+  $("profileName").value=account?.name||currentCustomer.name||"";
+  $("profileAddress").value=account?.address||"";
+  $("profileForm").classList.toggle("open");
+}
+$("profileForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!currentCustomer){showAuthGate("profile");return}
+  const accounts=readCustomerAccounts();
+  const account=accounts.find(a=>a.email===currentCustomer.email);
+  if(!account)return;
+  account.name=$("profileName").value.trim();
+  account.address=$("profileAddress").value.trim();
+  saveCustomerAccounts(accounts);
+  currentCustomer.name=account.name;
+  updateAccountMenu();
+  $("profileForm").classList.remove("open");
+  toast("Your account details have been updated.");
+});
+function customerLogout(){
+  currentCustomer=null;
+  localStorage.removeItem(CUSTOMER_SESSION_KEY);
+  // Immediately clear the previous customer's order list from the page.
+  renderBuyerOrders();
+  updateAccountMenu();
+  closeAccountMenu();
+  $("authGate").style.display="none";
+  $("storeView").classList.remove("hidden");
+  toast("You have logged out.");
+}
+function restoreCustomerSession(){
+  try{
+    const session=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_KEY)||"null");
+    if(session&&session.email){
+      const account=readCustomerAccounts().find(a=>a.email===session.email);
+      if(account){
+        currentCustomer={name:account.name,email:account.email};
+        $("authGate").style.display="none";
+        $("storeView").classList.remove("hidden");
+        renderBuyerOrders();
+        updateAccountMenu();
+        return;
+      }
+    }
+  }catch(e){}
+  currentCustomer=null;
+  $("authGate").style.display="none";
+  $("storeView").classList.remove("hidden");
+  updateAccountMenu();
+}
+const SELLER_PASSWORD = "valloc12345";
+let adminUnlocked = false;
+function showAdmin(){
+  if(!adminUnlocked){
+    const entered = prompt("SELLER LOGIN\nEnter the VALLOC KICKS seller password:");
+    if(entered === null) return;
+    if(entered !== SELLER_PASSWORD){ alert("Incorrect password. Admin dashboard access denied."); return; }
+    adminUnlocked = true;
+  }
+  $("storeView").classList.add("hidden");
+  $("adminView").classList.add("active");
+  renderAdmin();
+  window.scrollTo(0,0);
+}
+function showStore(){
+  adminUnlocked = false;
+  $("adminView").classList.remove("active");
+  $("storeView").classList.remove("hidden");
+  window.scrollTo(0,0);
+  renderProducts();
+}
+function switchPanel(name){document.querySelectorAll(".adminnav button").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));document.querySelectorAll(".adminpanel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="inventory")renderInventory()}
+document.querySelectorAll(".adminnav button").forEach(b=>b.onclick=()=>switchPanel(b.dataset.panel));
+function renderAdmin(){let revenue=orders.reduce((a,o)=>a+o.total,0);$("statRevenue").textContent=money(revenue);$("statOrders").textContent=orders.length;$("statProducts").textContent=products.length;$("statLow").textContent=products.filter(p=>p.stock<=5).length;let daily=Array(7).fill(0);orders.forEach(o=>{let d=new Date(o.timestamp||Date.now()).getDay();daily[d]+=o.total});let max=Math.max(...daily,1);$("salesChart").innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d,i)=>`<div class="barcol"><div class="bar" style="height:${Math.max(4,daily[i]/max*145)}px"></div>${d}<small>${daily[i]?money(daily[i]):"—"}</small></div>`).join("");$("recentOrders").innerHTML=orders.slice(0,5).map(o=>`<tr><td>${o.id}</td><td>${esc(o.name)}</td><td>${o.date}</td><td>${money(o.total)}</td><td><span class="status">${o.status}</span></td></tr>`).join("")||'<tr><td colspan="5">No orders yet.</td></tr>';renderInventory();renderOrders()}
+function renderInventory(){let q=($("adminSearch")?.value||"").toLowerCase();$("inventoryRows").innerHTML=products.filter(p=>(p.name+" "+p.brand).toLowerCase().includes(q)).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.brand)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td>${esc(p.category)}</td><td><button class="btn small" onclick="editProduct(${p.id})">Edit</button> <button class="btn red small" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join("")||'<tr><td colspan="6">No products.</td></tr>'}
+function renderOrders(){$("orderRows").innerHTML=orders.map(o=>`<tr><td>${o.id}</td><td>${esc(o.name)}<br><small>${esc(o.phone)}</small></td><td>${o.items.map(i=>`${esc(i.name)} ×${i.qty} (EU ${i.size})`).join("<br>")}</td><td>${money(o.total)}</td><td>${o.date}</td><td><span class="status ${o.status==="Completed"?"done":""}">${o.status}</span></td><td><button class="btn small" onclick="setOrderStatus('${o.id}')">Update</button></td></tr>`).join("")||'<tr><td colspan="7">No customer orders yet.</td></tr>'}
+function setOrderStatus(id){let o=orders.find(x=>x.id===id);if(!o)return;let next=prompt("Enter status: Pending, Processing, Shipped, Completed, or Cancelled",o.status);if(next&&["Pending","Processing","Shipped","Completed","Cancelled"].includes(next)){o.status=next;save();renderAdmin()}}
+function resetProductForm(){$("productForm").reset();$("editId").value="";$("pStock").value=10;$("productFormTitle").textContent="Add a Product";uploadData=""}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;switchPanel("addproduct");$("editId").value=p.id;$("pName").value=p.name;$("pBrand").value=p.brand;$("pPrice").value=p.price;$("pOld").value=p.old||"";$("pStock").value=p.stock;$("pCategory").value=p.category;$("pImage").value=p.img?.startsWith("data:")?"":p.img||"";$("pDescription").value=p.description||"";$("productFormTitle").textContent="Edit Product";uploadData=p.img?.startsWith("data:")?p.img:"";window.scrollTo(0,0)}
+function deleteProduct(id){if(!confirm("Delete this product from the catalog?"))return;products=products.filter(p=>p.id!==id);save();renderAdmin();renderProducts();toast("Product deleted")}
+$("pUpload").addEventListener("change",e=>{let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{uploadData=reader.result;toast("Photo ready to save")};reader.readAsDataURL(file)});
+$("productForm").addEventListener("submit",e=>{e.preventDefault();let id=$("editId").value?Number($("editId").value):Date.now();let old=products.find(p=>p.id===id);let p={id,name:$("pName").value.trim(),brand:$("pBrand").value.trim(),price:Number($("pPrice").value),old:Number($("pOld").value)||0,stock:Number($("pStock").value),category:$("pCategory").value,img:uploadData||$("pImage").value.trim()||(old?.img||""),description:$("pDescription").value.trim(),rating:old?.rating||"New",reviews:old?.reviews||"0"};if(old)products=products.map(x=>x.id===id?p:x);else products.unshift(p);save();resetProductForm();renderAdmin();renderProducts();switchPanel("inventory");toast("Product saved successfully")});
+$("adminSearch").addEventListener("input",renderInventory);
+function exportData(){let data={products,orders};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="valloc-kicks-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function resetDemo(){if(!confirm("Reset products and orders to the original demo data? This cannot be undone."))return;products=JSON.parse(JSON.stringify(seed));orders=[];cart=[];wishlist=[];save();updateCart();renderAdmin();renderProducts();toast("Demo data reset")}
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();$("catalogSearch").value=$("search").value;renderProducts();$("catalog").scrollIntoView()});$("catalogSearch").addEventListener("input",renderProducts);$("brandFilter").addEventListener("change",renderProducts);$("sortFilter").addEventListener("change",renderProducts);$("cartBtn").onclick=openCart;$("wishBtn").onclick=()=>{wishOnly=!wishOnly;category="";renderProducts();$("catalog").scrollIntoView();toast(wishOnly?"Showing wishlist":"Showing all products")};$("overlay").onclick=closeCart;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+renderCats();renderProducts();updateCart();renderAdmin();restoreCustomerSession();
+</script>
+</body>
+</html>
