@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>VALLOC KICKS | Store & Admin</title>
+<style>
+:root{--bg:#f4f4f4;--ink:#171717;--black:#101010;--gold:#ffbd16;--gold-dark:#d99a00;--muted:#777;--line:#e7e7e7;--white:#fff;--red:#d93a35;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.top{background:#080808;color:#eee;padding:8px 4%;display:flex;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}.top b{color:var(--gold)}
+header{background:var(--black);color:white;padding:15px 4%;display:grid;grid-template-columns:255px 1fr auto;gap:20px;align-items:center}.brand{display:flex;gap:10px;align-items:center}.mark{width:49px;height:49px;background:var(--gold);color:#111;display:grid;place-items:center;font-weight:1000;font-size:25px;clip-path:polygon(0 0,100% 0,85% 100%,12% 100%);font-style:italic}.brandname{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:-1px}.brandname span{color:var(--gold)}.tag{font-size:9px;letter-spacing:3px;color:#bbb;margin-top:4px}.search{height:43px;background:#fff;border-radius:30px;display:flex;overflow:hidden}.search input{border:0;outline:0;padding:0 17px;flex:1;min-width:0}.search button{border:0;background:var(--gold);width:55px;font-size:19px}.head-actions{display:flex;gap:12px;align-items:center;position:relative}.head-actions button{background:none;border:0;color:#fff;font-size:13px;cursor:pointer}.head-actions b{font-size:19px;display:block}.account-wrap{position:relative}.account-btn{display:flex;align-items:center;gap:7px}.account-icon{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:19px}.account-menu{display:none;position:absolute;right:0;top:44px;width:245px;background:#fff;color:#222;padding:15px;border-radius:10px;box-shadow:0 10px 30px #0004;z-index:50}.account-menu.open{display:block}.account-menu strong{display:block;margin-bottom:4px}.account-menu small{color:#777;display:block;overflow-wrap:anywhere;margin-bottom:10px}.account-menu button{width:100%;color:#222;background:#f5f5f5;border:0;border-radius:6px;padding:10px;text-align:left;margin-top:6px}.account-menu button:hover{background:#f4e5bd}.profile-form{display:none;margin-top:10px;border-top:1px solid #eee;padding-top:10px}.profile-form.open{display:block}.profile-form label{display:block;font-size:12px;font-weight:bold;margin:8px 0}.profile-form input,.profile-form textarea{display:block;width:100%;padding:9px;border:1px solid #ddd;border-radius:6px;margin-top:4px;font:inherit}.nav{background:#1b1b1b;color:#fff;padding:0 4%;display:flex;gap:5px;overflow:auto;white-space:nowrap}.nav button{background:none;border:0;color:#eee;padding:14px 16px;font-size:13px}.nav button:hover,.nav button.active{color:var(--gold);border-bottom:3px solid var(--gold)}
+.wrap{max-width:1450px;margin:18px auto;padding:0 20px}.hero{min-height:260px;border-radius:14px;background:linear-gradient(105deg,#080808,#242424);color:#fff;display:flex;align-items:center;padding:35px 6%;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-70px;top:-120px;width:190px;height:500px;background:var(--gold);transform:rotate(35deg);opacity:.85}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:12px;color:var(--gold);font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.9;font-style:italic;margin:15px 0;text-shadow:2px 3px #000}.hero h1 span{color:var(--gold)}.hero p{letter-spacing:3px;color:#ddd;font-size:12px}.hero .shoe{position:absolute;right:9%;font-size:clamp(100px,18vw,210px);transform:rotate(-18deg);filter:drop-shadow(0 12px 12px #000);z-index:1}.btn{background:var(--gold);border:0;color:#111;font-weight:900;padding:11px 16px;border-radius:7px}.btn:hover{background:#ffd45b}.btn.dark{background:#191919;color:#fff}.btn.red{background:#ffe8e6;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 22px}.perk{background:#fff;border-radius:9px;padding:13px;text-align:center;font-size:12px;font-weight:bold}.perk strong{display:block;font-size:21px;margin-bottom:5px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.sectionhead h2{font-size:22px;margin:0}.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.cat{border:1px solid var(--line);background:#fff;border-radius:9px;padding:14px 5px;text-align:center;font-weight:bold;font-size:12px}.cat span{display:block;font-size:27px;margin-bottom:7px}.tools{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.tools input,.tools select,.field input,.field select,.field textarea{padding:10px 11px;border:1px solid #ddd;border-radius:7px;background:#fff;min-width:0}.tools input{flex:1;min-width:150px}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.product{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}.product-img{height:155px;background:#f2f2f2;display:grid;place-items:center;position:relative}.product-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.product-img .fallback{font-size:70px}.discount{position:absolute;top:9px;left:9px;background:var(--gold);padding:5px 7px;border-radius:5px;font-size:11px;font-weight:bold}.pinfo{padding:11px}.pinfo h3{font-size:14px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px}.price{color:#df5800;font-weight:900;margin:8px 0}.old{text-decoration:line-through;color:#999;font-size:11px;margin-left:5px}.stars{color:#e9a600}.pbuttons{display:flex;gap:6px;margin-top:9px}.pbuttons .btn{flex:1;font-size:11px;padding:9px 5px}.heart{border:1px solid #ddd;background:white;border-radius:7px;width:37px;font-size:18px}.promo{background:#111;color:#fff;border-radius:12px;margin:24px 0;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.promo b{color:var(--gold);font-size:22px}
+footer{background:#101010;color:#eee;padding:27px 5%;margin-top:30px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}.footgrid h3{color:var(--gold)}.footgrid p,.footgrid a{font-size:13px;color:#bbb}.copyright{text-align:center;border-top:1px solid #333;margin-top:18px;padding-top:14px;color:#999;font-size:11px}
+.admin{display:none}.admin.active{display:block}.store.auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#111 0%,#292929 58%,#b88927 100%)}.auth-card{width:min(100%,430px);background:#fff;border-radius:16px;padding:26px;box-shadow:0 18px 55px #0005}.auth-brand{margin-bottom:24px}.auth-card h1{font-size:28px;margin:8px 0}.auth-card .field{display:block;font-weight:700}.auth-card input{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;margin:7px 0 12px}.auth-switch{text-align:center;margin:18px 0 8px}.auth-switch button{border:0;background:none;color:#a87916;font-weight:800;text-decoration:underline}.auth-warning{font-size:11px;line-height:1.5;border-top:1px solid #eee;padding-top:12px}.hidden{display:none}.adminbar{background:#111;color:#fff;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.adminbar h1{font-size:22px;margin:0}.adminbar span{color:var(--gold)}.adminlayout{max-width:1450px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:220px 1fr;gap:16px}.adminnav{background:#151515;color:#fff;border-radius:11px;padding:12px;height:max-content}.adminnav h3{color:var(--gold);padding:0 10px}.adminnav button{width:100%;text-align:left;padding:12px 10px;border:0;background:none;color:#eee;border-radius:6px}.adminnav button.active,.adminnav button:hover{background:#343434;color:var(--gold)}.admincontent{min-width:0}.adminpanel{display:none}.adminpanel.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border-radius:10px;padding:17px;border:1px solid var(--line)}.stat .label{font-size:12px;color:#777}.stat strong{font-size:25px;display:block;margin-top:8px}.stat .hint{font-size:11px;color:var(--green);margin-top:5px}.panelbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px;min-width:0}.panelbox h3{margin:0 0 14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #eee}th{background:#fafafa;color:#666;font-size:11px;text-transform:uppercase}.status{padding:4px 7px;border-radius:20px;background:#fff2cf;font-size:11px}.status.done{background:#e4f6eb;color:#187442}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:bold}.field input,.field select,.field textarea{width:100%;font-weight:normal}.field.full{grid-column:1/-1}.formactions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.preview{width:75px;height:65px;object-fit:contain;background:#f3f3f3;border-radius:6px}.chart{height:190px;display:flex;align-items:end;gap:10px;padding:12px 5px 0;border-bottom:1px solid #ddd}.barcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;font-size:10px;color:#777}.bar{width:min(38px,70%);background:linear-gradient(#ffd65c,#e4a400);border-radius:5px 5px 0 0;min-height:4px}.buyer-order{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#fff}.buyer-order-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.buyer-order-items{font-size:13px;line-height:1.7;color:#555;margin:10px 0}.buyer-order-total{font-weight:900;color:#d45b00}.buyer-order .status{display:inline-block;text-transform:none;font-weight:bold}.buyer-order .status.done{background:#e4f6eb;color:#187442}.buyer-order .status.cancel{background:#ffe8e6;color:#b42318}..notice{font-size:12px;color:#777;line-height:1.5;background:#fff8df;border:1px solid #f1df9b;padding:11px;border-radius:8px;margin:12px 0}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20}.overlay.show{display:block}.drawer{position:fixed;right:-420px;top:0;width:min(400px,94vw);height:100%;overflow:auto;background:white;z-index:21;padding:20px;transition:.25s}.drawer.open{right:0}.drawerhead{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:10px}.close{border:0;background:none;font-size:25px}.cartrow{display:grid;grid-template-columns:58px 1fr auto;gap:9px;padding:12px 0;border-bottom:1px solid #eee;font-size:12px}.cartrow img{width:58px;height:55px;object-fit:contain;background:#f5f5f5}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{background:#fff;border-radius:12px;padding:20px;width:min(500px,100%);max-height:92vh;overflow:auto}.modalbox img{width:100%;height:200px;object-fit:contain;background:#f5f5f5}.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:12px 18px;border-radius:25px;z-index:50;font-size:13px}.toast.show{display:block}
+@media(max-width:900px){header{grid-template-columns:1fr auto}.search{grid-column:1/-1;grid-row:2}.products{grid-template-columns:repeat(3,1fr)}.adminlayout{grid-template-columns:1fr}.adminnav{display:flex;overflow:auto}.adminnav h3{display:none}.adminnav button{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.top{justify-content:center;font-size:10px}.brandname{font-size:21px}.mark{width:42px;height:42px}.head-actions{gap:6px}.head-actions button{font-size:10px}.nav{padding:0 2%}.nav button{padding:12px;font-size:12px}.wrap{padding:0 10px;margin:10px auto}.hero{min-height:220px;padding:25px}.hero h1{font-size:47px}.hero .shoe{right:0;opacity:.35;font-size:100px}.perks{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(3,1fr);gap:6px}.cat{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.product-img{height:120px}.pinfo{padding:8px}.pinfo h3{font-size:12px}.price{font-size:14px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.adminlayout{padding:0 10px}.adminbar{padding:14px}.adminbar h1{font-size:18px}}
+</style>
+</head>
+<body>
+<section id="authGate" class="auth-gate" style="display:none">
+  <div class="auth-card">
+    <div class="brand auth-brand"><div class="mark">VK</div><div><div class="brandname">VALLOC <span>KICKS</span></div><div class="tag">STEP UP. STAND OUT.</div></div></div>
+    <h1 id="authTitle">Welcome Back</h1>
+    <p class="muted" id="authSubtitle">Log in to shop and view your orders.</p>
+    <form id="customerLoginForm">
+      <label class="field">Email address<input id="loginEmail" type="email" autocomplete="username" required></label><br>
+      <label class="field">Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><br>
+      <button class="btn" style="width:100%">LOG IN</button>
+    </form>
+    <form id="customerSignupForm" style="display:none">
+      <label class="field">Full name<input id="signupName" autocomplete="name" required></label><br>
+      <label class="field">Email address<input id="signupEmail" type="email" autocomplete="email" required></label><br>
+      <label class="field">Create password<input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required></label><br>
+      <button class="btn" style="width:100%">CREATE ACCOUNT</button>
+    </form>
+    <p class="auth-switch" id="authSwitch">New to VALLOC KICKS? <button type="button" onclick="switchAuthMode('signup')">Sign up</button></p>
+    <p class="muted auth-warning">Demo account system: accounts are saved only in this browser on this device. This is not secure server-based authentication.</p>
+  </div>
+</section>
+
+<div class="store" id="storeView">
+<div class="top">🚚 <b>FREE SHIPPING</b> on orders ₱1,500+ <span>Secure shopping • Customer support</span></div>
+<header><a class="brand" href="#"><div class="mark">VK</div><div><div class="brandname">VALLOC <span>KICKS</span></div><div class="tag">STEP UP. STAND OUT.</div></div></a><form class="search" id="searchForm"><input id="search" placeholder="Search shoes, brands, styles..."><button>⌕</button></form><div class="head-actions"><button id="wishBtn"><b>♡</b>Wishlist</button><button id="cartBtn"><b>🛒 <span id="cartCount">0</span></b>Cart</button><div class="account-wrap"><button class="account-btn" onclick="toggleAccountMenu()" aria-label="Account menu"><span class="account-icon">👤</span><span>Account</span></button><div class="account-menu" id="accountMenu"><strong id="accountNameLabel">Guest account</strong><small id="accountEmailLabel">Log in at checkout to create an account</small><button onclick="editAccountProfile()">✏️ Edit name & address</button><button onclick="showOrderHistory();closeAccountMenu()">📦 My Orders</button><button onclick="customerLogout();closeAccountMenu()">↪ Log out</button><form class="profile-form" id="profileForm"><label>Full name<input id="profileName" required></label><label>Delivery address<textarea id="profileAddress" rows="3" placeholder="House number, street, barangay, city"></textarea></label><button type="submit">Save profile</button></form></div></div></div></header>
+<nav class="nav"><button class="active" onclick="clearCategory()">Home</button><button onclick="document.getElementById('catalog').scrollIntoView()">Shop All</button><button onclick="sortTopRated()">Top Rated</button><button onclick="document.getElementById('catalog').scrollIntoView()">New Arrivals</button><button onclick="document.getElementById('catalog').scrollIntoView()">Deals</button><button onclick="showOrderHistory()">📦 My Orders</button><button onclick="showAdmin()">Admin Dashboard ⚙</button></nav>
+<div class="wrap">
+<section class="hero"><div class="hero-copy"><div class="eyebrow">THE NEXT STEP STARTS HERE</div><h1>VALLOC<br><span>KICKS</span></h1><p>FIND YOUR STYLE. OWN YOUR GAME.</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView()">SHOP THE COLLECTION →</button></div><div class="shoe">👟</div></section>
+<div class="perks"><div class="perk"><strong>🚚</strong>Free Shipping<br><small>On ₱1,500+ orders</small></div><div class="perk"><strong>✓</strong>Secure Shopping<br><small>Shop with confidence</small></div><div class="perk"><strong>↻</strong>Easy Returns<br><small>7-day return window</small></div><div class="perk"><strong>🎧</strong>Customer Support<br><small>We're here to help</small></div></div>
+<div class="sectionhead"><h2>Shop by Category</h2></div><div class="cats" id="categories"></div>
+<section id="catalog"><div class="sectionhead"><h2>⭐ Featured Kicks</h2><span class="muted" id="resultCount"></span></div><div class="tools"><input id="catalogSearch" placeholder="Search the collection..."><select id="brandFilter"><option value="">All brands</option><option>Nike</option><option>Adidas</option><option>Jordan</option><option>New Balance</option><option>Puma</option><option>Converse</option><option>Vans</option><option>Asics</option></select><select id="sortFilter"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></div><div class="products" id="products"></div></section>
+<section id="orderHistory" class="panelbox" style="margin-top:24px">
+<div class="sectionhead"><h2>📦 My Orders</h2><span class="muted">Your purchase history</span></div>
+<p class="muted">Orders placed while signed in to your account will appear here.</p>
+<div id="buyerOrderResults"><p class="muted">Sign in to view your orders.</p></div>
+</section>
+<div class="promo"><div><b>🔥 FRESH KICKS. FRESH DEALS.</b><p>Find your next favorite pair at VALLOC KICKS.</p></div><button class="btn" onclick="clearCategory()">EXPLORE ALL →</button></div>
+</div><footer><div class="footgrid"><div><div class="brand"><div class="mark">VK</div><div><div class="brandname">VALLOC <span>KICKS</span></div><div class="tag">STEP UP. STAND OUT.</div></div></div><p>Your destination for everyday essentials and standout sneaker style.</p></div><div><h3>Explore</h3><p>Shop all • Categories • Deals</p></div><div><h3>Customer Care</h3><p>Shipping • Returns • Help</p></div></div><div class="copyright">© 2026 VALLOC KICKS • Demo storefront</div></footer>
+</div>
+
+<div class="admin" id="adminView">
+<div class="adminbar"><div><h1>VALLOC KICKS <span>ADMIN</span></h1><small>Store management dashboard</small></div><div><button class="btn dark" onclick="showStore()">🔒 Logout</button></div></div>
+<div class="adminlayout"><aside class="adminnav"><h3>MANAGEMENT</h3><button class="active" data-panel="overview">▦ Overview</button><button data-panel="inventory">👟 Products & Inventory</button><button data-panel="orders">▤ Orders</button><button data-panel="addproduct">＋ Add Product</button><button data-panel="settings">⚙ Store Notes</button></aside>
+<main class="admincontent">
+<section class="adminpanel active" id="panel-overview"><div class="sectionhead"><h2>Dashboard Overview</h2><span class="muted">Live totals from this browser</span></div><div class="stats"><div class="stat"><div class="label">TOTAL REVENUE</div><strong id="statRevenue">₱0</strong><div class="hint">From saved demo orders</div></div><div class="stat"><div class="label">TOTAL ORDERS</div><strong id="statOrders">0</strong><div class="hint">Orders placed in this browser</div></div><div class="stat"><div class="label">PRODUCTS</div><strong id="statProducts">0</strong><div class="hint">Current catalog size</div></div><div class="stat"><div class="label">LOW STOCK</div><strong id="statLow">0</strong><div class="hint">Products with 5 or fewer units</div></div></div><div class="panelbox"><h3>Sales Snapshot</h3><div class="chart" id="salesChart"></div><div class="muted">Illustrative weekly bars based on your saved demo orders; this is not an accounting report.</div></div><div class="panelbox"><h3>Recent Orders</h3><div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div></section>
+<section class="adminpanel" id="panel-inventory"><div class="sectionhead"><h2>Products & Inventory</h2><button class="btn" onclick="switchPanel('addproduct')">＋ Add Product</button></div><div class="tools"><input id="adminSearch" placeholder="Search products..."></div><div class="panelbox tablewrap"><table><thead><tr><th>Product</th><th>Brand</th><th>Price</th><th>Stock</th><th>Category</th><th>Actions</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></section>
+<section class="adminpanel" id="panel-orders"><div class="sectionhead"><h2>Customer Orders</h2></div><div class="notice">Orders placed through the demo checkout appear here. This dashboard does not send orders to a real fulfilment service.</div><div class="panelbox tablewrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div></section>
+<section class="adminpanel" id="panel-addproduct"><div class="sectionhead"><h2 id="productFormTitle">Add a Product</h2></div><div class="panelbox"><form id="productForm"><input type="hidden" id="editId"><div class="formgrid"><label class="field">Product name<input id="pName" required placeholder="e.g. Court Vision Low"></label><label class="field">Brand<input id="pBrand" required placeholder="e.g. Nike"></label><label class="field">Price (₱)<input id="pPrice" type="number" min="1" required></label><label class="field">Original price (₱)<input id="pOld" type="number" min="0"></label><label class="field">Stock quantity<input id="pStock" type="number" min="0" required value="10"></label><label class="field">Category<select id="pCategory"><option>Men's Sneakers</option><option>Women's Sneakers</option><option>Running Shoes</option><option>Basketball Shoes</option><option>Training & Gym Shoes</option><option>Casual Shoes</option><option>Formal Shoes</option><option>Skate Shoes</option><option>Sandals and Slides</option><option>Kids' Shoes</option><option>Luxury & Designer</option></select></label><label class="field full">Product image URL (optional)<input id="pImage" type="url" placeholder="https://..."></label><label class="field full">Or upload a product photo<input id="pUpload" type="file" accept="image/*"></label><label class="field full">Description<textarea id="pDescription" rows="3" placeholder="Product details, materials, fit..."></textarea></label></div><div class="formactions"><button class="btn" type="submit">SAVE PRODUCT</button><button class="btn dark" type="button" onclick="resetProductForm()">CLEAR FORM</button></div><p class="muted">Uploaded product images are saved in this browser. Very large photos may use a lot of device storage.</p></form></div></section>
+<section class="adminpanel" id="panel-settings"><div class="sectionhead"><h2>Store Notes & Important Setup</h2></div><div class="panelbox"><h3>Seller Dashboard Access</h3><p>Seller password is required to open the admin dashboard. Use the Logout button to lock it again.</p><div class="notice"><b>Security limitation:</b> This is a password gate inside a standalone HTML file, not secure server authentication. A technically skilled visitor could inspect the file and discover or bypass it. Use a hosted backend with real seller accounts before handling real customer or business data.</div><h3>About this version</h3><p>This is a browser-based demo store. Product edits, inventory changes, wishlist, cart, and demo orders are saved in this browser using local storage. Customer accounts and My Orders are demo-only and saved in this browser. They do not sync across phones or devices; use server-based authentication and a shared database for a real public store.</p><div class="notice"><b>Before accepting real customers:</b> connect a secure backend/database, user authentication, payment gateway (GCash/Maya provider integration), shipping provider, privacy policy, and order notifications. Never collect or store card numbers in this HTML file.</div><h3>Backup your catalog</h3><button class="btn" onclick="exportData()">EXPORT STORE DATA (JSON)</button> <button class="btn red" onclick="resetDemo()">RESET DEMO DATA</button></div></section>
+</main></div>
+</div>
+
+<div class="overlay" id="overlay"></div><aside class="drawer" id="cartDrawer"><div class="drawerhead"><h2>Your Cart</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin:18px 0"><span>Total</span><span id="cartTotal">₱0</span></div><button class="btn" style="width:100%" onclick="openCheckout()">CHECKOUT</button></aside>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" style="float:right" onclick="closeModal()">×</button><div id="modalContent"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const seed=[
+{id:1,name:"Air Force 1 '07",brand:"Nike",category:"Casual Shoes",price:5595,old:6995,stock:12,rating:4.8,reviews:"2.5k",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",description:"A classic everyday sneaker silhouette."},
+{id:2,name:"Dunk Low Retro",brand:"Nike",category:"Men's Sneakers",price:5195,old:6350,stock:8,rating:4.8,reviews:"1.8k",img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=700",description:"A versatile low-top sneaker."},
+{id:3,name:"Air Jordan 1 Mid",brand:"Jordan",category:"Basketball Shoes",price:6795,old:7995,stock:4,rating:4.9,reviews:"3.2k",img:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700",description:"Basketball-inspired streetwear classic."},
+{id:4,name:"New Balance 530",brand:"New Balance",category:"Running Shoes",price:4995,old:5995,stock:7,rating:4.7,reviews:"1.2k",img:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=700",description:"Retro-inspired running style."},
+{id:5,name:"Samba OG",brand:"Adidas",category:"Casual Shoes",price:4295,old:4995,stock:10,rating:4.8,reviews:"4.1k",img:"https://images.unsplash.com/photo-1556906781-9a412961c28c?w=700",description:"An iconic terrace-inspired design."},
+{id:6,name:"Suede Classic",brand:"Puma",category:"Skate Shoes",price:3995,old:4750,stock:5,rating:4.7,reviews:"980",img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=700",description:"A timeless casual shoe."},
+{id:7,name:"Chuck Taylor All Star",brand:"Converse",category:"Casual Shoes",price:2995,old:3495,stock:15,rating:4.8,reviews:"2.1k",img:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=700",description:"A versatile canvas sneaker."},
+{id:8,name:"Old Skool",brand:"Vans",category:"Skate Shoes",price:3595,old:4295,stock:9,rating:4.7,reviews:"1.4k",img:"https://images.unsplash.com/photo-1520256862855-398228c41684?w=700",description:"A skate-inspired everyday shoe."}
+];
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+let products=read("vk_products",seed),orders=read("vk_orders",[]),cart=read("vk_cart",[]),wishlist=read("vk_wishlist",[]),category="",wishOnly=false,uploadData="";
+const $=id=>document.getElementById(id),money=n=>"₱"+Number(n||0).toLocaleString("en-PH");
+function save(){localStorage.setItem("vk_products",JSON.stringify(products));localStorage.setItem("vk_orders",JSON.stringify(orders));localStorage.setItem("vk_cart",JSON.stringify(cart));localStorage.setItem("vk_wishlist",JSON.stringify(wishlist))}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2000)}
+const catList=["Men's Sneakers","Women's Sneakers","Running Shoes","Basketball Shoes","Training & Gym Shoes","Casual Shoes","Formal Shoes","Skate Shoes","Sandals and Slides","Kids' Shoes","Luxury & Designer"];
+function renderCats(){$("categories").innerHTML=catList.map((c,i)=>`<button class="cat" onclick="filterCat('${c.replaceAll("'","\\'")}')"><span>${["👟","👟","🏃","🏀","🏋️","✨","👞","🛹","🩴","🧒","💎"][i]}</span>${c}</button>`).join("")}
+function renderProducts(){let q=$("catalogSearch").value.toLowerCase(),b=$("brandFilter").value,s=$("sortFilter").value;let list=products.filter(p=>(!q||(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q))&&(!b||p.brand===b)&&(!category||p.category===category)&&(!wishOnly||wishlist.includes(p.id)));if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);if(s==="rating")list.sort((a,b)=>b.rating-a.rating);$("resultCount").textContent=list.length+" PRODUCTS";$("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img"><span class="discount">${p.stock<=5?"LOW STOCK":"VALLOC PICK"}</span>${p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;fallback&quot;>👟</span>')">`:'<span class="fallback">👟</span>'}</div><div class="pinfo"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.brand)} · ${esc(p.category)}</div><div class="price">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span>`:""}</div><div class="muted"><span class="stars">★★★★★</span> ${p.rating||"New"} · ${p.stock} in stock</div><div class="pbuttons"><button class="btn" onclick="showProduct(${p.id})">VIEW / ADD</button><button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button></div></div></article>`).join(""):'<div class="panelbox">No products match your search.</div>'}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function filterCat(c){category=c;wishOnly=false;renderProducts();$("catalog").scrollIntoView()}function clearCategory(){category="";wishOnly=false;$("catalogSearch").value="";renderProducts()}function sortTopRated(){$("sortFilter").value="rating";renderProducts();$("catalog").scrollIntoView()}
+function toggleWish(id){wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);save();renderProducts();toast("Wishlist updated")}
+function showProduct(id){let p=products.find(x=>x.id===id);$("modalContent").innerHTML=`${p.img?`<img src="${p.img}" alt="">`:'<div style="font-size:100px;text-align:center">👟</div>'}<h2>${esc(p.name)}</h2><p class="muted">${esc(p.brand)} · ${esc(p.category)}</p><div class="price">${money(p.price)}</div><p>${esc(p.description||"Quality footwear style.")}</p><p>Available stock: ${p.stock}</p><label class="field">Choose EU size<select id="shoeSize"><option value="">Choose size</option>${[36,37,38,39,40,41,42,43,44,45,46].map(n=>`<option>${n}</option>`).join("")}</select></label><br><button class="btn" style="width:100%" onclick="addCart(${p.id})">ADD TO CART</button>`;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function addCart(id){let size=$("shoeSize")?.value;if(!size){toast("Please select a shoe size");return}let p=products.find(x=>x.id===id);if(p.stock<1){toast("This product is out of stock");return}let found=cart.find(x=>x.id===id&&x.size===size);if(found)found.qty++;else cart.push({id,size,qty:1});save();updateCart();closeModal();toast("Added to cart")}
+function updateCart(){$("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);$("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);if(!p)return"";return `<div class="cartrow"><img src="${p.img||""}"><div><b>${esc(p.name)}</b><br>EU ${x.size} · ${money(p.price)}<br><button onclick="qty(${p.id},'${x.size}',-1)">−</button> ${x.qty} <button onclick="qty(${p.id},'${x.size}',1)">+</button></div><b>${money(p.price*x.qty)}</b></div>`}).join(""):"<p>Your cart is empty.</p>";$("cartTotal").textContent=money(cart.reduce((a,x)=>a+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0))}
+function qty(id,size,d){let x=cart.find(y=>y.id===id&&y.size===size);if(x)x.qty+=d;cart=cart.filter(y=>y.qty>0);save();updateCart()}
+function openCart(){$("overlay").classList.add("show");$("cartDrawer").classList.add("open")}function closeCart(){$("overlay").classList.remove("show");$("cartDrawer").classList.remove("open")}
+function openCheckout(){if(!cart.length){toast("Your cart is empty");return}if(!currentCustomer){closeCart();showAuthGate("checkout");return}closeCart();$("modalContent").innerHTML=`<h2>Checkout</h2><p class="muted">Demo order form. No payment will be collected.</p><form id="checkoutForm"><label class="field">Full name<input id="cName" required value="${esc((readCustomerAccounts().find(a=>a.email===currentCustomer.email)?.name)||currentCustomer?.name||"")}"></label><br><label class="field">Mobile number<input id="cPhone" required type="tel"></label><br><label class="field">Delivery address<textarea id="cAddress" required rows="3">${esc(readCustomerAccounts().find(a=>a.email===currentCustomer.email)?.address||"")}</textarea></label><br><label class="field">Payment method<select id="cPay"><option>Cash on Delivery (demo)</option><option>GCash (demo only)</option><option>Maya (demo only)</option></select></label><p><b>Order total: ${$("cartTotal").textContent}</b></p><button class="btn" style="width:100%">PLACE DEMO ORDER</button></form>`;$("modal").classList.add("show");$("checkoutForm").onsubmit=e=>{e.preventDefault();let total=cart.reduce((a,x)=>a+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0);let accounts=readCustomerAccounts();let profile=accounts.find(a=>a.email===currentCustomer.email);if(profile){profile.name=$("cName").value.trim();profile.address=$("cAddress").value.trim();saveCustomerAccounts(accounts);currentCustomer.name=profile.name;updateAccountMenu()}let order={id:"VK-"+Date.now().toString().slice(-7),name:$("cName").value,customerEmail:currentCustomer.email,phone:$("cPhone").value,address:$("cAddress").value,payment:$("cPay").value,total,items:cart.map(x=>({...x,name:products.find(p=>p.id===x.id)?.name})),date:new Date().toLocaleString(),timestamp:Date.now(),status:"Pending"};orders.unshift(order);cart.forEach(x=>{let p=products.find(p=>p.id===x.id);if(p)p.stock=Math.max(0,p.stock-x.qty)});cart=[];save();updateCart();closeModal();toast("Demo order placed!");renderProducts();renderAdmin();renderBuyerOrders();$("orderHistory").scrollIntoView({behavior:"smooth"})}}
+function showOrderHistory(){
+  if(!currentCustomer){showAuthGate("orders");return}
+  renderBuyerOrders();
+  $("orderHistory").scrollIntoView({behavior:"smooth"});
+}
+function renderBuyerOrders(){
+  const target=$("buyerOrderResults");
+  if(!currentCustomer){target.innerHTML='<p class="muted">Please log in to view your orders.</p>';return}
+  const matches=orders.filter(o=>String(o.customerEmail||"").toLowerCase()===currentCustomer.email.toLowerCase());
+  if(!matches.length){target.innerHTML='<div class="notice">You have no orders yet. Your purchases will appear here after checkout.</div>';return}
+  target.innerHTML=`<p><b>${matches.length} order(s) in your account.</b></p>`+matches.map(o=>{
+    const items=(o.items||[]).map(i=>`${esc(i.name||"Product")} · EU ${esc(i.size||"—")} · Qty ${Number(i.qty)||0}`).join("<br>");
+    const statusClass=o.status==="Completed"?"done":o.status==="Cancelled"?"cancel":"";
+    const canCancel=["Pending","Processing"].includes(o.status||"Pending");
+    return `<article class="buyer-order"><div class="buyer-order-head"><b>${esc(o.id)}</b><span class="status ${statusClass}">${esc(o.status||"Pending")}</span></div><div class="muted">${esc(o.date||"Date unavailable")}</div><div class="buyer-order-items">${items}</div><div class="buyer-order-head"><span class="muted">Payment: ${esc(o.payment||"Not specified")}</span><span class="buyer-order-total">${money(o.total)}</span></div>${canCancel?`<div style="text-align:right;margin-top:10px"><button class="btn red small" onclick="cancelCustomerOrder('${o.id}')">Cancel Order</button></div>`:""}</article>`
+  }).join("");
+}
+function cancelCustomerOrder(orderId){
+  if(!currentCustomer){showAuthGate("orders");return}
+  const order=orders.find(o=>o.id===orderId && String(o.customerEmail||"").toLowerCase()===currentCustomer.email.toLowerCase());
+  if(!order){toast("Order not found.");return}
+  if(!["Pending","Processing"].includes(order.status||"Pending")){toast("This order can no longer be cancelled.");return}
+  if(!confirm("Cancel order "+order.id+"? This action cannot be undone."))return;
+  order.status="Cancelled";
+  // Return the reserved quantities to stock once.
+  if(!order.stockRestocked){
+    (order.items||[]).forEach(item=>{
+      const product=products.find(p=>p.id===item.id);
+      if(product)product.stock=(Number(product.stock)||0)+(Number(item.qty)||0);
+    });
+    order.stockRestocked=true;
+  }
+  save();
+  renderBuyerOrders();
+  renderProducts();
+  renderAdmin();
+  toast("Your order has been cancelled.");
+}
+const CUSTOMER_ACCOUNTS_KEY = "valloc_customer_accounts_v1";
+const CUSTOMER_SESSION_KEY = "valloc_customer_session_v1";
+let currentCustomer = null;
+let pendingCustomerAction = null;
+function readCustomerAccounts(){try{return JSON.parse(localStorage.getItem(CUSTOMER_ACCOUNTS_KEY)||"[]")}catch(e){return []}}
+function saveCustomerAccounts(list){localStorage.setItem(CUSTOMER_ACCOUNTS_KEY,JSON.stringify(list))}
+function showAuthGate(action="checkout"){
+  pendingCustomerAction=action;
+  $("authGate").style.display="flex";
+  $("storeView").classList.remove("hidden");
+  $("adminView").classList.remove("active");
+  $("authTitle").textContent=action==="checkout"?"Log in or Sign up to Checkout":"Log in or Sign up";
+  $("authSubtitle").textContent=action==="checkout"?"Please sign in or create an account to continue placing your order.":"Please sign in or create an account to view your order history.";
+  switchAuthMode("login");
+}
+function enterStore(customer){
+  currentCustomer=customer;
+  localStorage.setItem(CUSTOMER_SESSION_KEY,JSON.stringify({email:customer.email}));
+  $("authGate").style.display="none";
+  $("storeView").classList.remove("hidden");
+  renderBuyerOrders();
+  updateAccountMenu();
+  const nextAction=pendingCustomerAction;
+  pendingCustomerAction=null;
+  if(nextAction==="checkout") openCheckout();
+  else if(nextAction==="orders") showOrderHistory();
+}
+function switchAuthMode(mode){
+  const signup=mode==="signup";
+  $("customerLoginForm").style.display=signup?"none":"block";
+  $("customerSignupForm").style.display=signup?"block":"none";
+  $("authTitle").textContent=signup?"Create Your Account":(pendingCustomerAction==="checkout"?"Log in to Checkout":"Welcome Back");
+  $("authSubtitle").textContent=signup?"Create an account to continue and track your orders.":(pendingCustomerAction==="checkout"?"Please log in to continue placing your order.":"Log in to view your orders.");
+  $("authSwitch").innerHTML=signup?'Already have an account? <button type="button" onclick="switchAuthMode(\'login\')">Log in</button>':'New to VALLOC KICKS? <button type="button" onclick="switchAuthMode(\'signup\')">Sign up</button>';
+}
+$("customerLoginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const email=$("loginEmail").value.trim().toLowerCase(), password=$("loginPassword").value;
+  const account=readCustomerAccounts().find(a=>a.email===email&&a.password===password);
+  if(!account){alert("Email or password is incorrect. Please try again or sign up.");return}
+  enterStore({name:account.name,email:account.email});
+});
+$("customerSignupForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("signupName").value.trim(), email=$("signupEmail").value.trim().toLowerCase(), password=$("signupPassword").value;
+  const accounts=readCustomerAccounts();
+  if(accounts.some(a=>a.email===email)){alert("An account with this email already exists. Please log in.");return}
+  const account={name,email,password};
+  accounts.push(account);saveCustomerAccounts(accounts);
+  $("customerSignupForm").reset();
+  enterStore({name,email});
+});
+function toggleAccountMenu(){
+  $("accountMenu").classList.toggle("open");
+  updateAccountMenu();
+}
+function closeAccountMenu(){$("accountMenu").classList.remove("open");$("profileForm").classList.remove("open")}
+function updateAccountMenu(){
+  $("accountNameLabel").textContent=currentCustomer?.name||"Guest account";
+  $("accountEmailLabel").textContent=currentCustomer?.email||"Log in at checkout to create an account";
+}
+function editAccountProfile(){
+  if(!currentCustomer){showAuthGate("profile");closeAccountMenu();return}
+  const account=readCustomerAccounts().find(a=>a.email===currentCustomer.email);
+  $("profileName").value=account?.name||currentCustomer.name||"";
+  $("profileAddress").value=account?.address||"";
+  $("profileForm").classList.toggle("open");
+}
+$("profileForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!currentCustomer){showAuthGate("profile");return}
+  const accounts=readCustomerAccounts();
+  const account=accounts.find(a=>a.email===currentCustomer.email);
+  if(!account)return;
+  account.name=$("profileName").value.trim();
+  account.address=$("profileAddress").value.trim();
+  saveCustomerAccounts(accounts);
+  currentCustomer.name=account.name;
+  updateAccountMenu();
+  $("profileForm").classList.remove("open");
+  toast("Your account details have been updated.");
+});
+function customerLogout(){
+  currentCustomer=null;
+  localStorage.removeItem(CUSTOMER_SESSION_KEY);
+  // Immediately clear the previous customer's order list from the page.
+  renderBuyerOrders();
+  updateAccountMenu();
+  closeAccountMenu();
+  $("authGate").style.display="none";
+  $("storeView").classList.remove("hidden");
+  toast("You have logged out.");
+}
+function restoreCustomerSession(){
+  try{
+    const session=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_KEY)||"null");
+    if(session&&session.email){
+      const account=readCustomerAccounts().find(a=>a.email===session.email);
+      if(account){
+        currentCustomer={name:account.name,email:account.email};
+        $("authGate").style.display="none";
+        $("storeView").classList.remove("hidden");
+        renderBuyerOrders();
+        updateAccountMenu();
+        return;
+      }
+    }
+  }catch(e){}
+  currentCustomer=null;
+  $("authGate").style.display="none";
+  $("storeView").classList.remove("hidden");
+}
+const SELLER_PASSWORD = "valloc12345";
+let adminUnlocked = false;
+function showAdmin(){
+  if(!adminUnlocked){
+    const entered = prompt("SELLER LOGIN\nEnter the VALLOC KICKS seller password:");
+    if(entered === null) return;
+    if(entered !== SELLER_PASSWORD){ alert("Incorrect password. Admin dashboard access denied."); return; }
+    adminUnlocked = true;
+  }
+  $("storeView").classList.add("hidden");
+  $("adminView").classList.add("active");
+  renderAdmin();
+  window.scrollTo(0,0);
+}
+function showStore(){
+  adminUnlocked = false;
+  $("adminView").classList.remove("active");
+  $("storeView").classList.remove("hidden");
+  window.scrollTo(0,0);
+  renderProducts();
+}
+function switchPanel(name){document.querySelectorAll(".adminnav button").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));document.querySelectorAll(".adminpanel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="inventory")renderInventory()}
+document.querySelectorAll(".adminnav button").forEach(b=>b.onclick=()=>switchPanel(b.dataset.panel));
+function renderAdmin(){let revenue=orders.reduce((a,o)=>a+o.total,0);$("statRevenue").textContent=money(revenue);$("statOrders").textContent=orders.length;$("statProducts").textContent=products.length;$("statLow").textContent=products.filter(p=>p.stock<=5).length;let daily=Array(7).fill(0);orders.forEach(o=>{let d=new Date(o.timestamp||Date.now()).getDay();daily[d]+=o.total});let max=Math.max(...daily,1);$("salesChart").innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d,i)=>`<div class="barcol"><div class="bar" style="height:${Math.max(4,daily[i]/max*145)}px"></div>${d}<small>${daily[i]?money(daily[i]):"—"}</small></div>`).join("");$("recentOrders").innerHTML=orders.slice(0,5).map(o=>`<tr><td>${o.id}</td><td>${esc(o.name)}</td><td>${o.date}</td><td>${money(o.total)}</td><td><span class="status">${o.status}</span></td></tr>`).join("")||'<tr><td colspan="5">No orders yet.</td></tr>';renderInventory();renderOrders()}
+function renderInventory(){let q=($("adminSearch")?.value||"").toLowerCase();$("inventoryRows").innerHTML=products.filter(p=>(p.name+" "+p.brand).toLowerCase().includes(q)).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.brand)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td>${esc(p.category)}</td><td><button class="btn small" onclick="editProduct(${p.id})">Edit</button> <button class="btn red small" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join("")||'<tr><td colspan="6">No products.</td></tr>'}
+function renderOrders(){$("orderRows").innerHTML=orders.map(o=>`<tr><td>${o.id}</td><td>${esc(o.name)}<br><small>${esc(o.phone)}</small></td><td>${o.items.map(i=>`${esc(i.name)} ×${i.qty} (EU ${i.size})`).join("<br>")}</td><td>${money(o.total)}</td><td>${o.date}</td><td><span class="status ${o.status==="Completed"?"done":""}">${o.status}</span></td><td><button class="btn small" onclick="setOrderStatus('${o.id}')">Update</button></td></tr>`).join("")||'<tr><td colspan="7">No customer orders yet.</td></tr>'}
+function setOrderStatus(id){let o=orders.find(x=>x.id===id);if(!o)return;let next=prompt("Enter status: Pending, Processing, Shipped, Completed, or Cancelled",o.status);if(next&&["Pending","Processing","Shipped","Completed","Cancelled"].includes(next)){o.status=next;save();renderAdmin()}}
+function resetProductForm(){$("productForm").reset();$("editId").value="";$("pStock").value=10;$("productFormTitle").textContent="Add a Product";uploadData=""}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;switchPanel("addproduct");$("editId").value=p.id;$("pName").value=p.name;$("pBrand").value=p.brand;$("pPrice").value=p.price;$("pOld").value=p.old||"";$("pStock").value=p.stock;$("pCategory").value=p.category;$("pImage").value=p.img?.startsWith("data:")?"":p.img||"";$("pDescription").value=p.description||"";$("productFormTitle").textContent="Edit Product";uploadData=p.img?.startsWith("data:")?p.img:"";window.scrollTo(0,0)}
+function deleteProduct(id){if(!confirm("Delete this product from the catalog?"))return;products=products.filter(p=>p.id!==id);save();renderAdmin();renderProducts();toast("Product deleted")}
+$("pUpload").addEventListener("change",e=>{let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{uploadData=reader.result;toast("Photo ready to save")};reader.readAsDataURL(file)});
+$("productForm").addEventListener("submit",e=>{e.preventDefault();let id=$("editId").value?Number($("editId").value):Date.now();let old=products.find(p=>p.id===id);let p={id,name:$("pName").value.trim(),brand:$("pBrand").value.trim(),price:Number($("pPrice").value),old:Number($("pOld").value)||0,stock:Number($("pStock").value),category:$("pCategory").value,img:uploadData||$("pImage").value.trim()||(old?.img||""),description:$("pDescription").value.trim(),rating:old?.rating||"New",reviews:old?.reviews||"0"};if(old)products=products.map(x=>x.id===id?p:x);else products.unshift(p);save();resetProductForm();renderAdmin();renderProducts();switchPanel("inventory");toast("Product saved successfully")});
+$("adminSearch").addEventListener("input",renderInventory);
+function exportData(){let data={products,orders};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="valloc-kicks-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function resetDemo(){if(!confirm("Reset products and orders to the original demo data? This cannot be undone."))return;products=JSON.parse(JSON.stringify(seed));orders=[];cart=[];wishlist=[];save();updateCart();renderAdmin();renderProducts();toast("Demo data reset")}
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();$("catalogSearch").value=$("search").value;renderProducts();$("catalog").scrollIntoView()});$("catalogSearch").addEventListener("input",renderProducts);$("brandFilter").addEventListener("change",renderProducts);$("sortFilter").addEventListener("change",renderProducts);$("cartBtn").onclick=openCart;$("wishBtn").onclick=()=>{wishOnly=!wishOnly;category="";renderProducts();$("catalog").scrollIntoView();toast(wishOnly?"Showing wishlist":"Showing all products")};$("overlay").onclick=closeCart;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+renderCats();renderProducts();updateCart();renderAdmin();restoreCustomerSession();
+</script>
+</body>
+</html>
